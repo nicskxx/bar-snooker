@@ -75,6 +75,36 @@ def admin_login():
 
     return render_template("admin_login.html")
 
+
+# Rota para remover pontos/check-ins de um cliente específico
+@app.route("/admin/remover/<int:cliente_id>", methods=["POST"])
+def admin_remover_ponto(cliente_id):
+    if not session.get("admin_logado"):
+        return redirect(url_for("admin_login"))
+
+    # Pega a quantidade informada (padrão é 1 se não preenchido)
+    try:
+        quantidade = int(request.form.get("quantidade", 1))
+    except ValueError:
+        quantidade = 1
+
+    conexao = conectar()
+    cursor = conexao.cursor()
+
+    # Usa GREATEST(0, ...) para garantir que os pontos nunca fiquem negativos
+    cursor.execute("""
+        UPDATE clientes 
+        SET pontos_mes = GREATEST(0, pontos_mes - %s) 
+        WHERE id = %s;
+    """, (quantidade, cliente_id))
+
+    conexao.commit()
+    cursor.close()
+    conexao.close()
+
+    flash("Check-ins removidos com sucesso!", "sucesso")
+    return redirect(url_for("admin_painel"))
+
 # 4. Painel Administrativo: Gerenciar Check-ins e Clientes (Trava de 14h)
 @app.route("/admin/painel", methods=["GET", "POST"])
 def admin_painel():
