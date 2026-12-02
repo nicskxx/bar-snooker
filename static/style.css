@@ -435,3 +435,45 @@ footer {
 .carousel-button--right {
     right: 15px;
 }
+
+
+/* ==========================================================
+   LAYOUT EM DUAS COLUNAS (PÁGINA SOBRE)
+   ========================================================== */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Texto um pouco maior à esquerda, carrossel à direita */
+    gap: 30px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* Ajustes finos para o carrossel encaixar perfeitamente na coluna da direita */
+.about-grid .carousel-container {
+    width: 100%;
+    max-width: 100%;
+    height: 400px;
+    margin: 0;
+    border: 2px solid #00f3ff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.25), inset 0 0 15px rgba(157, 0, 255, 0.2);
+    background-color: #070510;
+}
+
+.about-grid .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Garante que a foto tirada em pé apareça inteira sem cortes */
+    background-color: #070510;
+}
+
+/* Responsivo para telemóveis: empilha o texto e o carrossel se a tela for menor */
+@media (max-width: 768px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-grid .carousel-container {
+        height: 350px;
+    }
+}

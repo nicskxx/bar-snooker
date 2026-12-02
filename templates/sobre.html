@@ -22,54 +22,56 @@
             <p>O ponto de encontro oficial de Piracicaba para quem curte sinuca de qualidade, ambiente neon e aquela resenha de respeito.</p>
         </section>
 
-        <!-- CARROSSEL DE IMAGENS NO CORPO DA PÁGINA -->
-        <div class="carousel-container">
-            <div class="carousel-track-container">
-                <ul class="carousel-track">
-                    <li class="carousel-slide current-slide">
-                        <img src="{{ url_for('static', filename='img/drink1.jpg') }}" alt="Mesas de sinuca do Tropicália">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="{{ url_for('static', filename='img/drink2.jpg') }}" alt="Ambiente e iluminação neon">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="{{ url_for('static', filename='img/drink3.jpg') }}" alt="Drinks e porções">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="{{ url_for('static', filename='img/drink4.jpg') }}" alt="Drinks e porções">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="{{ url_for('static', filename='img/drink5.jpg') }}" alt="Drinks e porções">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="{{ url_for('static', filename='img/drink6.jpg') }}" alt="Drinks e porções">
-                    </li>
-                    <li class="carousel-slide">
-                        <img src="{{ url_for('static', filename='img/drink7.jpg') }}" alt="Drinks e porções">
-                    </li>
+        <!-- SEÇÃO LADO A LADO (Carrossel à Direita / Texto explicativo à Esquerda) -->
+        <div class="about-grid">
+            <!-- Texto explicativo do lado esquerdo -->
+            <div class="card-info about-text">
+                <h3>Como Funciona a Disputa nas Mesas?</h3>
+                <p>Aqui no <strong>Tropicália</strong>, frequentar o nosso espaço para aquela partida com os amigos rende reconhecimento no ranking oficial:</p>
+                <ul>
+                    <li><strong>Como pontuar:</strong> A cada visita ao bar garantindo a sua mesa, o nosso operador registra o seu check-in.</li>
+                    <li><strong>A Regra das 14 Horas:</strong> Para manter a competição justa, é permitido registrar <strong>1 check-in a cada 14 horas</strong> por cliente.</li>
+                    <li><strong>O Pódio do Mês:</strong> No encerramento de cada mês, os maiores frequentadores levam a premiação e ficam coroados no topo do nosso site!</li>
                 </ul>
             </div>
-            <!-- Botões de navegação -->
-            <button class="carousel-button carousel-button--left">&#10094;</button>
-            <button class="carousel-button carousel-button--right">&#10095;</button>
-        </div>
 
-        <section class="card-info" style="margin-top: 30px;">
-            <h3>Como Funciona a Disputa nas Mesas?</h3>
-            <p>Aqui no <strong>Tropicália</strong>, frequentar o nosso espaço para aquela partida com os amigos rende reconhecimento no ranking oficial:</p>
-            <ul>
-                <li><strong>Como pontuar:</strong> A cada visita ao bar garantindo a sua mesa, o nosso operador registra o seu check-in.</li>
-                <li><strong>A Regra das 14 Horas:</strong> Para manter a competição justa, é permitido registrar <strong>1 check-in a cada 14 horas</strong> por cliente.</li>
-                <li><strong>O Pódio do Mês:</strong> No encerramento de cada mês, os maiores frequentadores levam a premiação e ficam coroados no topo do nosso site!</li>
-            </ul>
-        </section>
+            <!-- Carrossel otimizado para fotos verticais do lado direito -->
+            <div class="carousel-container">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track">
+                        <li class="carousel-slide current-slide">
+                            <img src="{{ url_for('static', filename='img/drink1.jpg') }}" alt="Mesas de sinuca do Tropicália">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="{{ url_for('static', filename='img/drink2.jpg') }}" alt="Ambiente e iluminação neon">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="{{ url_for('static', filename='img/drink3.jpg') }}" alt="Drinks e porções">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="{{ url_for('static', filename='img/drink4.jpg') }}" alt="Drinks e porções">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="{{ url_for('static', filename='img/drink5.jpg') }}" alt="Drinks e porções">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="{{ url_for('static', filename='img/drink6.jpg') }}" alt="Drinks e porções">
+                        </li>
+
+                    </ul>
+                </div>
+                <!-- Botões de navegação -->
+                <button class="carousel-button carousel-button--left">&#10094;</button>
+                <button class="carousel-button carousel-button--right">&#10095;</button>
+            </div>
+        </div>
     </main>
 
     <footer>
         <p>&copy; 2026 Tropicália Snooker Bar - Piracicaba/SP. Todos os direitos reservados.</p>
     </footer>
 
-    <!-- Script do Carrossel -->
+    <!-- Script do Carrossel Automático -->
     <script src="{{ url_for('static', filename='js/carrossel-sobre.js') }}"></script>
 </body>
 </html>
