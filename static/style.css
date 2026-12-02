@@ -1,0 +1,301 @@
+/* Estilos Gerais & Cores (Tema Pub Noturno / Snooker) */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #1f1f1f;
+    border-bottom: 2px solid #b8860b;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    color: #f5deb3;
+    font-size: 1.8rem;
+}
+
+nav a {
+    color: #cccccc;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffd700;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    flex: 1;
+    width: 100%;
+}
+
+/* Hero / Títulos */
+.hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hero h2 {
+    color: #ffd700;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #aaaaaa;
+    font-size: 1.1rem;
+}
+
+/* Caixa do Pódio / Ranking */
+.ranking-box {
+    background-color: #1e1e1e;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.ranking-box h3 {
+    color: #f5deb3;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.ranking-list {
+    list-style: none;
+}
+
+.ranking-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.ranking-item:nth-child(1) {
+    background-color: rgba(255, 215, 0, 0.1);
+    border-left: 5px solid #ffd700;
+    padding-left: 15px;
+    border-radius: 4px;
+}
+
+.ranking-item:nth-child(2) {
+    background-color: rgba(192, 192, 192, 0.08);
+    border-left: 5px solid #c0c0c0;
+    padding-left: 15px;
+    border-radius: 4px;
+}
+
+.ranking-item:nth-child(3) {
+    background-color: rgba(205, 127, 50, 0.08);
+    border-left: 5px solid #cd7f32;
+    padding-left: 15px;
+    border-radius: 4px;
+}
+
+.posicao {
+    font-weight: bold;
+    color: #ffd700;
+    width: 40px;
+}
+
+.nome {
+    flex: 1;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.instagram a {
+    color: #00aced;
+    text-decoration: none;
+}
+
+.instagram a:hover {
+    text-decoration: underline;
+}
+
+.pontos {
+    color: #4cd137;
+    font-size: 0.95rem;
+}
+
+.empty {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 20px;
+}
+
+/* Páginas de Informação / Sobre */
+.card-info {
+    background-color: #1e1e1e;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    line-height: 1.6;
+}
+
+.card-info ul {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+.card-info li {
+    margin-bottom: 10px;
+}
+
+/* Tela de Login e Admin */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background-color: #1e1e1e;
+    padding: 40px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+.login-box h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    color: #cccccc;
+    font-size: 0.9rem;
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #2b2b2b;
+    border: 1px solid #444;
+    border-radius: 5px;
+    color: #fff;
+}
+
+form input:focus {
+    border-color: #ffd700;
+    outline: none;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #b8860b;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #daa520;
+}
+
+/* Alertas de Erro / Sucesso */
+.alert {
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.alert.sucesso {
+    background-color: rgba(76, 209, 55, 0.2);
+    border: 1px solid #4cd137;
+    color: #4cd137;
+}
+
+.alert.erro {
+    background-color: rgba(231, 76, 60, 0.2);
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+}
+
+/* Painel Admin Grid & Tabelas */
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-section, .list-section {
+    background-color: #1e1e1e;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+.form-section h3, .list-section h3 {
+    color: #f5deb3;
+    margin-bottom: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 0.9rem;
+}
+
+th {
+    color: #ffd700;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #1f1f1f;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+    border-top: 1px solid #333;
+    margin-top: auto;
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Registrar Check-in</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🎱 Painel Administrativo</h1>
+        <nav>
+            <a href="{{ url_for('index') }}" target="_blank">Ver Site</a>
+            <a href="{{ url_for('admin_logout') }}">Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="admin-grid">
+            <section class="form-section">
+                <h3>Registrar Check-in / Cliente</h3>
+                <form method="POST" class="checkin-form">
+                    <label>Nome do Cliente:</label>
+                    <input type="text" name="nome" placeholder="Ex: João Silva" required>
+
+                    <label>Telefone (Chave única):</label>
+                    <input type="text" name="telefone" placeholder="Ex: 11999998888" required>
+
+                    <label>Instagram (Opcional):</label>
+                    <input type="text" name="instagram" placeholder="Ex: joaosilva">
+
+                    <button type="submit" class="btn">Salvar Check-in (+1 Ponto)</button>
+                </form>
+            </section>
+
+            <section class="list-section">
+                <h3>Clientes Cadastrados no Sistema</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Telefone</th>
+                            <th>Instagram</th>
+                            <th>Pontos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in clientes %}
+                        <tr>
+                            <td>{{ c[1] }}</td>
+                            <td>{{ c[2] }}</td>
+                            <td>@{{ c[3] if c[3] else '-' }}</td>
+                            <td><strong>{{ c[4] }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

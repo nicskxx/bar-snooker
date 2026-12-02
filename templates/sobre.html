@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre o Jogo - Bar & Snooker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🎱 Bar & Snooker</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Início / Pódio</a>
+            <a href="{{ url_for('sobre') }}">Sobre o Jogo</a>
+            <a href="{{ url_for('admin_login') }}">Área do Admin</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Como Funciona o Nosso "Jogo"?</h2>
+        <div class="card-info">
+            <p>Aqui no nosso bar, frequentar a casa rende reconhecimento! Criamos um ranking mensal para premiar os clientes mais presentes.</p>
+            <ul>
+                <li><strong>Como pontuar:</strong> A cada visita ao bar com consumo mínimo de R$ 50, o administrador registra o seu check-in.</li>
+                <li><strong>Regra do tempo:</strong> Para manter o jogo justo, é permitido cadastrar apenas <strong>1 check-in a cada 14 horas</strong> por cliente.</li>
+                <li><strong>O Pódio:</strong> No final do mês, os clientes com mais check-ins aparecem no topo da nossa página principal com direito ao seu `@instagram` em destaque!</li>
+            </ul>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar & Snooker - Ranking Mensal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🎱 Bar & Snooker</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Início / Pódio</a>
+            <a href="{{ url_for('sobre') }}">Sobre o Jogo</a>
+            <a href="{{ url_for('admin_login') }}">Área do Admin</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>🏆 Pódio do Mês</h2>
+            <p>Mostre que você é frequente, apareça no topo e ganhe moral no bar!</p>
+        </section>
+
+        <section class="ranking-box">
+            <h3>Top Frequentes</h3>
+            {% if ranking %}
+                <ul class="ranking-list">
+                    {% for cliente in ranking %}
+                        <li class="ranking-item">
+                            <span class="posicao">#{{ loop.index }}</span>
+                            <span class="nome">{{ cliente[1] }}</span>
+                            <span class="instagram">
+                                {% if cliente[2] %}
+                                    <a href="https://instagram.com/{{ cliente[2] }}" target="_blank">@{{ cliente[2] }}</a>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </span>
+                            <span class="pontos"><strong>{{ cliente[3] }}</strong> check-ins</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty">Ainda não há clientes no ranking deste mês. Venha ao bar e faça seu primeiro check-in!</p>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bar & Snooker. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
