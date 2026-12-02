@@ -20,7 +20,6 @@
         <nav>
             <a href="{{ url_for('index') }}">Início / Pódio</a>
             <a href="{{ url_for('sobre') }}">Sobre o Bar</a>
-            
         </nav>
     </header>
 
@@ -33,6 +32,17 @@
         <div class="premio-banner">
             <h3>🎁 PREMIAÇÃO DO MÊS</h3>
             <p>O 1º colocado do pódio ganha uma rodada especial de porções + fichas grátis para as mesas de sinuca!</p>
+        </div>
+
+        <!-- BARRA DE PESQUISA NO PÓDIO -->
+        <div class="search-container" style="margin: 20px 0; text-align: center;">
+            <form method="GET" action="{{ url_for('index') }}" style="display: inline-flex; gap: 10px; max-width: 400px; width: 100%;">
+                <input type="text" name="busca" value="{{ busca if busca else '' }}" placeholder="Pesquisar no pódio por nome..." style="flex: 1; padding: 10px; background: #070510; border: 1px solid #00f3ff; color: #fff; border-radius: 8px;">
+                <button type="submit" style="padding: 10px 20px; background: #00f3ff; color: #070510; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Buscar</button>
+                {% if busca %}
+                    <a href="{{ url_for('index') }}" style="padding: 10px 15px; background: #ff0055; color: #fff; text-decoration: none; border-radius: 8px; display: flex; align-items: center;">Limpar</a>
+                {% endif %}
+            </form>
         </div>
 
         <section class="ranking-box">
@@ -55,7 +65,7 @@
                     {% endfor %}
                 </ul>
             {% else %}
-                <p class="empty">As mesas estão abertas! Faça seu primeiro check-in no caixa e comece a pontuar.</p>
+                <p class="empty">Nenhum cliente encontrado ou as mesas estão abertas para o primeiro check-in!</p>
             {% endif %}
         </section>
     </main>
@@ -64,7 +74,6 @@
         <p>&copy; 2026 SR Snooker Bar - Piracicaba/SP. Todos os direitos reservados.</p>
     </footer>
 
-   
     <script src="{{ url_for('static', filename='js/carrossel.js') }}"></script>
 </body>
 </html>

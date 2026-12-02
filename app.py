@@ -113,6 +113,7 @@ def admin_remover_ponto(cliente_id):
 
     return redirect(url_for("admin_painel"))
 
+
 # 4. Painel Administrativo Único: Gerenciar Check-ins, Cadastros, Edição e Listagem
 @app.route("/admin/painel", methods=["GET", "POST"])
 def admin_painel():
