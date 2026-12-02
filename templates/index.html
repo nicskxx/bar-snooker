@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tropicália Snooker Bar - Ranking & Check-in</title>
+    <title>Sr Snooker Bar - Ranking & Check-in</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header>
-        <h1>🎱👽 Tropicália Snooker Bar👽🎱</h1>
+        <h1>🎱👽Sr Snooker Bar👽🎱</h1>
         <nav>
             <a href="{{ url_for('index') }}">Início / Pódio</a>
             <a href="{{ url_for('sobre') }}">Sobre o Jogo</a>
@@ -19,8 +19,14 @@
     <main class="container">
         <section class="hero">
             <h2>🏆 Pódio Oficial do Mês</h2>
-            <p>Quem joga mais, aparece no topo! Mostra sua frequência nas mesas e craque seu @ no ranking.</p>
+            <p>Quem joga mais, aparece no topo! Mostre sua frequência nas mesas e crave seu @ no ranking.</p>
         </section>
+
+        <!-- Banner de Premiação em Destaque -->
+        <div class="premio-banner">
+            <h3>🎁 PREMIAÇÃO DO MÊS 🎁</h3>
+            <p>Para o 1º colocado do mês, um premio será divulgado antes da competição começar em todo Inico de mês! </p>
+        </div>
 
         <section class="ranking-box">
             <h3>🎱 Mestres do Bilhar (Top Frequentes)</h3>

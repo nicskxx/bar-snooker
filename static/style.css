@@ -387,3 +387,19 @@ footer {
     border-top: 1px solid rgba(157, 0, 255, 0.4);
     margin-top: auto;
 }
+/* Adicionando detalhes com a clássica cor de feltro de mesa de sinuca misturada com Neon */
+.ranking-box {
+    background-color: rgba(16, 12, 34, 0.9);
+    border: 2px solid #00f3ff;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.25), inset 0 0 25px rgba(0, 100, 50, 0.15); /* Reflexo sutil verde mesa de sinuca */
+}
+
+/* O primeiro lugar ganha um brilho especial estilo "Giz de Tacos / Campeão da Mesa" */
+.ranking-item:nth-child(1) {
+    background: linear-gradient(90deg, rgba(57, 255, 20, 0.22), rgba(16, 12, 34, 0.85));
+    border: 1px solid #39ff14;
+    border-left: 6px solid #39ff14;
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+}

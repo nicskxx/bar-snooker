@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Admin - Registrar Check-in</title>
+    <title>Painel Admin - Tropicália Snooker Bar</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -26,23 +26,33 @@
 
         <div class="admin-grid">
             <section class="form-section">
-                <h3>Registrar Check-in / Cliente</h3>
+                <h3>Novo Cliente / Cadastro</h3>
                 <form method="POST" class="checkin-form">
                     <label>Nome do Cliente:</label>
                     <input type="text" name="nome" placeholder="Ex: João Silva" required>
 
                     <label>Telefone (Chave única):</label>
-                    <input type="text" name="telefone" placeholder="Ex: 11999998888" required>
+                    <input type="text" name="telefone" placeholder="Ex: 19999998888" required>
 
                     <label>Instagram (Opcional):</label>
                     <input type="text" name="instagram" placeholder="Ex: joaosilva">
 
-                    <button type="submit" class="btn">Salvar Check-in (+1 Ponto)</button>
+                    <button type="submit" class="btn">Cadastrar e Dar Check-in</button>
                 </form>
             </section>
 
             <section class="list-section">
-                <h3>Clientes Cadastrados no Sistema</h3>
+                <h3>Clientes Cadastrados</h3>
+                
+                <!-- Barra de Pesquisa -->
+                <form method="GET" action="{{ url_for('admin_painel') }}" class="search-form" style="margin-bottom: 20px; display: flex; gap: 10px;">
+                    <input type="text" name="busca" value="{{ busca if busca else '' }}" placeholder="Pesquisar cliente por nome..." style="margin-bottom: 0;">
+                    <button type="submit" class="btn" style="width: auto; padding: 0 20px;">Buscar</button>
+                    {% if busca %}
+                        <a href="{{ url_for('admin_painel') }}" class="btn" style="width: auto; background: #555; text-decoration: none; display: flex; align-items: center; justify-content: center;">Limpar</a>
+                    {% endif %}
+                </form>
+
                 <table>
                     <thead>
                         <tr>
@@ -50,23 +60,36 @@
                             <th>Telefone</th>
                             <th>Instagram</th>
                             <th>Pontos</th>
-                            <th>Ações</th>
+                            <th>Ações Rápidas</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {% for c in clientes %}
-                        <tr>
-                            <td>{{ c[1] }}</td>
-                            <td>{{ c[2] }}</td>
-                            <td>@{{ c[3] if c[3] else '-' }}</td>
-                            <td><strong>{{ c[4] }}</strong></td>
-                            <td>
-                                <form action="{{ url_for('admin_remover_ponto', cliente_id=c[0]) }}" method="POST" style="display:inline;" onsubmit="return confirm('Deseja realmente remover 1 ponto deste cliente?');">
-                                    <button type="submit" class="btn-acao btn-remover">-1 Ponto</button>
-                                </form>
-                            </td>
-                        </tr>
-                        {% endfor %}
+                        {% if clientes %}
+                            {% for c in clientes %}
+                            <tr>
+                                <td>{{ c[1] }}</td>
+                                <td>{{ c[2] }}</td>
+                                <td>@{{ c[3] if c[3] else '-' }}</td>
+                                <td><strong>{{ c[4] }}</strong></td>
+                                <td style="display: flex; gap: 6px;">
+                                    <!-- Botão Adicionar Ponto -->
+                                    <form action="{{ url_for('admin_painel') }}" method="POST" style="display:inline;" onsubmit="return confirm('Confirmar +1 check-in para {{ c[1] }}?');">
+                                        <input type="hidden" name="cliente_id_acao" value="{{ c[0] }}">
+                                        <button type="submit" class="btn-acao btn-adicionar">+1</button>
+                                    </form>
+
+                                    <!-- Botão Remover Ponto -->
+                                    <form action="{{ url_for('admin_remover_ponto', cliente_id=c[0]) }}" method="POST" style="display:inline;" onsubmit="return confirm('Deseja remover 1 ponto de {{ c[1] }}?');">
+                                        <button type="submit" class="btn-acao btn-remover">-1</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #9b8cb8;">Nenhum cliente encontrado.</td>
+                            </tr>
+                        {% endif %}
                     </tbody>
                 </table>
             </section>
