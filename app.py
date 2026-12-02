@@ -4,10 +4,10 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 import psycopg2
 
 app = Flask(__name__)
-app.secret_key = "PedroNicolas@2010"
+app.secret_key = os.environ.get("SECRET_KEY", "PedroNicolas@2010")
 
-# String de conexão do Neon
-DATABASE_URL = "postgresql://neondb_owner:npg_aQBjFd7ngz2l@ep-bold-salad-bdezn28o-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+# String de conexão do Neon (lê do Vercel ou usa a padrão)
+DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://neondb_owner:npg_aQBjFd7ngz2l@ep-bold-salad-bdezn28o-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require")
 
 def conectar():
     return psycopg2.connect(DATABASE_URL)
@@ -18,7 +18,6 @@ def index():
     conexao = conectar()
     cursor = conexao.cursor()
 
-    # Verifica se precisamos zerar os pontos na virada do mês
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS controle_mes (
             id INT PRIMARY KEY,
@@ -35,12 +34,10 @@ def index():
         cursor.execute("INSERT INTO controle_mes (id, mes_atual) VALUES (1, %s);", (mes_atual_sistema,))
         conexao.commit()
     elif registro_mes[0] != mes_atual_sistema:
-        # Virou o mês: zera os pontos de todos e atualiza o controle
         cursor.execute("UPDATE clientes SET pontos_mes = 0;")
         cursor.execute("UPDATE controle_mes SET mes_atual = %s WHERE id = 1;", (mes_atual_sistema,))
         conexao.commit()
 
-    # Busca apenas clientes com mais de 0 pontos, ordenados para o pódio
     cursor.execute("""
         SELECT id, nome, instagram, pontos_mes 
         FROM clientes 
@@ -90,7 +87,6 @@ def admin_remover_ponto(cliente_id):
     conexao = conectar()
     cursor = conexao.cursor()
 
-    # Subtrai os pontos usando GREATEST para não descer abaixo de 0 na conta temporária
     cursor.execute("""
         UPDATE clientes 
         SET pontos_mes = GREATEST(0, pontos_mes - %s) 
@@ -100,7 +96,6 @@ def admin_remover_ponto(cliente_id):
     
     resultado = cursor.fetchone()
     
-    # Se após a remoção os pontos chegarem a 0, apaga o cliente do banco de dados
     if resultado and resultado[0] <= 0:
         cursor.execute("DELETE FROM clientes WHERE id = %s;", (cliente_id,))
         flash("Cliente removido por zerar os pontos!", "sucesso")
@@ -113,7 +108,6 @@ def admin_remover_ponto(cliente_id):
 
     return redirect(url_for("admin_painel"))
 
-
 # 4. Painel Administrativo Único: Gerenciar Check-ins, Cadastros, Edição e Listagem
 @app.route("/admin/painel", methods=["GET", "POST"])
 def admin_painel():
@@ -124,7 +118,6 @@ def admin_painel():
     cursor = conexao.cursor()
 
     if request.method == "POST":
-        # Ação 1: Atualização manual de pontos direto pelo painel
         cliente_id_atualizar = request.form.get("cliente_id_atualizar")
         if cliente_id_atualizar:
             try:
@@ -133,16 +126,13 @@ def admin_painel():
                 novos_pontos = 0
 
             if novos_pontos <= 0:
-                # Se zerou ou ficou negativo, apaga o registro do banco Neon
                 cursor.execute("DELETE FROM clientes WHERE id = %s;", (cliente_id_atualizar,))
                 flash("Cliente apagado do sistema por zerar os pontos.", "sucesso")
             else:
-                # Atualiza com o novo valor de pontos_mes
                 cursor.execute("UPDATE clientes SET pontos_mes = %s WHERE id = %s;", (novos_pontos, cliente_id_atualizar))
                 flash("Pontuação atualizada com sucesso!", "sucesso")
             conexao.commit()
 
-        # Ação 2: Botão rápido '+1' da tabela
         cliente_id_acao = request.form.get("cliente_id_acao")
         if cliente_id_acao:
             cursor.execute("SELECT id, nome FROM clientes WHERE id = %s;", (cliente_id_acao,))
@@ -169,7 +159,6 @@ def admin_painel():
                     conexao.commit()
                     flash(f"Check-in de {c_nome} registrado com sucesso! +1 ponto.", "sucesso")
 
-        # Ação 3: Cadastro de novo cliente ou checagem pelo formulário principal
         nome_cliente = request.form.get("nome", "").strip()
         telefone = request.form.get("telefone", "").strip()
         instagram = request.form.get("instagram", "").strip().lstrip("@")
@@ -212,7 +201,6 @@ def admin_painel():
                 conexao.commit()
                 flash(f"Novo cliente {nome_cliente} cadastrado e check-in registrado!", "sucesso")
 
-    # Sistema de busca por nome na listagem (ocultando quem tem 0 pontos)
     busca = request.args.get("busca", "").strip()
     if busca:
         cursor.execute("""
