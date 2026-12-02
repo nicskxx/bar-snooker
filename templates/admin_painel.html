@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Admin - Tropicália Snooker Bar</title>
+    <title>Painel Admin - SR Snooker Bar</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -45,53 +45,54 @@
                 <h3>Clientes Cadastrados</h3>
                 
                 <!-- Barra de Pesquisa -->
-                <form method="GET" action="{{ url_for('admin_painel') }}" class="search-form" style="margin-bottom: 20px; display: flex; gap: 10px;">
-                    <input type="text" name="busca" value="{{ busca if busca else '' }}" placeholder="Pesquisar cliente por nome..." style="margin-bottom: 0;">
-                    <button type="submit" class="btn" style="width: auto; padding: 0 20px;">Buscar</button>
+                <form method="GET" action="{{ url_for('admin_painel') }}" class="search-form search-form--admin">
+                    <input type="text" name="busca" value="{{ busca if busca else '' }}" placeholder="Pesquisar cliente por nome...">
+                    <button type="submit" class="btn btn-search">Buscar</button>
                     {% if busca %}
-                        <a href="{{ url_for('admin_painel') }}" class="btn" style="width: auto; background: #555; text-decoration: none; display: flex; align-items: center; justify-content: center;">Limpar</a>
+                        <a href="{{ url_for('admin_painel') }}" class="btn btn-clear">Limpar</a>
                     {% endif %}
                 </form>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Nome</th>
-                            <th>Telefone</th>
-                            <th>Instagram</th>
-                            <th>Pontos</th>
-                            <th>Ações Rápidas</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% if clientes %}
-                            {% for c in clientes %}
+                <div class="table-scroll">
+                    <table>
+                        <thead>
                             <tr>
-                                <td>{{ c[1] }}</td>
-                                <td>{{ c[2] }}</td>
-                                <td>@{{ c[3] if c[3] else '-' }}</td>
-                                <td><strong>{{ c[4] }}</strong></td>
-                                <td style="display: flex; gap: 6px;">
-                                    <!-- Botão Adicionar Ponto -->
-                                    <form action="{{ url_for('admin_painel') }}" method="POST" style="display:inline;" onsubmit="return confirm('Confirmar +1 check-in para {{ c[1] }}?');">
-                                        <input type="hidden" name="cliente_id_acao" value="{{ c[0] }}">
-                                        <button type="submit" class="btn-acao btn-adicionar">+1</button>
-                                    </form>
-
-                                    <!-- Botão Remover Ponto -->
-                                    <form action="{{ url_for('admin_remover_ponto', cliente_id=c[0]) }}" method="POST" style="display:inline;" onsubmit="return confirm('Deseja remover 1 ponto de {{ c[1] }}?');">
-                                        <button type="submit" class="btn-acao btn-remover">-1</button>
-                                    </form>
-                                </td>
+                                <th>Nome</th>
+                                <th>Telefone</th>
+                                <th>Instagram</th>
+                                <th>Pontos</th>
+                                <th>Ações Rápidas</th>
                             </tr>
-                            {% endfor %}
-                        {% else %}
-                            <tr>
-                                <td colspan="5" style="text-align: center; color: #9b8cb8;">Nenhum cliente encontrado.</td>
-                            </tr>
-                        {% endif %}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {% if clientes %}
+                                {% for c in clientes %}
+                                <tr>
+                                    <td>{{ c[1] }}</td>
+                                    <td>{{ c[2] }}</td>
+                                    <td>@{{ c[3] if c[3] else '-' }}</td>
+                                    <td><strong>{{ c[4] }}</strong></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <form action="{{ url_for('admin_painel') }}" method="POST" onsubmit="return confirm('Confirmar +1 check-in para {{ c[1] }}?');">
+                                                <input type="hidden" name="cliente_id_acao" value="{{ c[0] }}">
+                                                <button type="submit" class="btn-acao btn-adicionar" aria-label="Adicionar check-in para {{ c[1] }}">+1</button>
+                                            </form>
+                                            <form action="{{ url_for('admin_remover_ponto', cliente_id=c[0]) }}" method="POST" onsubmit="return confirm('Deseja remover 1 ponto de {{ c[1] }}?');">
+                                                <button type="submit" class="btn-acao btn-remover" aria-label="Remover check-in de {{ c[1] }}">-1</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="table-empty">Nenhum cliente encontrado.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
             </section>
         </div>
     </main>

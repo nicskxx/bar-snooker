@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tropicália Snooker Bar - Ranking & Check-in</title>
+    <title>SR Snooker Bar - Ranking & Check-in</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="has-background-carousel">
     <!-- Carrossel de Fundo com Overlay de Sombra -->
     <div class="bg-carousel">
         <div class="bg-slide active" style="background-image: url('{{ url_for('static', filename='img/foto2.jpg') }}');"></div>
@@ -16,7 +16,7 @@
     </div>
 
     <header>
-        <h1>🎱 Tropicália Snooker Bar</h1>
+        <h1>🎱 SR Snooker Bar</h1>
         <nav>
             <a href="{{ url_for('index') }}">Início / Pódio</a>
             <a href="{{ url_for('sobre') }}">Sobre o Bar</a>
@@ -26,7 +26,7 @@
     <main class="container">
         <section class="hero">
             <h2>🏆 Pódio Oficial do Mês</h2>
-            <p>Quem joga mais, aparece no topo! Mostre sua frequência nas mesas e crave seu @ no ranking.</p>
+            <p>Sinuca, drinks, narguilé e resenha em Piracicaba. Mostre sua frequência nas mesas e crave seu @ no ranking.</p>
         </section>
 
         <div class="premio-banner">
@@ -35,12 +35,12 @@
         </div>
 
         <!-- BARRA DE PESQUISA NO PÓDIO -->
-        <div class="search-container" style="margin: 20px 0; text-align: center;">
-            <form method="GET" action="{{ url_for('index') }}" style="display: inline-flex; gap: 10px; max-width: 400px; width: 100%;">
-                <input type="text" name="busca" value="{{ busca if busca else '' }}" placeholder="Pesquisar no pódio por nome..." style="flex: 1; padding: 10px; background: #070510; border: 1px solid #00f3ff; color: #fff; border-radius: 8px;">
-                <button type="submit" style="padding: 10px 20px; background: #00f3ff; color: #070510; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Buscar</button>
+        <div class="search-container">
+            <form method="GET" action="{{ url_for('index') }}" class="search-form search-form--ranking">
+                <input type="text" name="busca" value="{{ busca if busca else '' }}" placeholder="Pesquisar no pódio por nome...">
+                <button type="submit" class="btn btn-search">Buscar</button>
                 {% if busca %}
-                    <a href="{{ url_for('index') }}" style="padding: 10px 15px; background: #ff0055; color: #fff; text-decoration: none; border-radius: 8px; display: flex; align-items: center;">Limpar</a>
+                    <a href="{{ url_for('index') }}" class="btn btn-clear">Limpar</a>
                 {% endif %}
             </form>
         </div>
@@ -48,22 +48,27 @@
         <section class="ranking-box">
             <h3>🎱 Mestres do Bilhar (Top Frequentes)</h3>
             {% if ranking %}
-                <ul class="ranking-list">
-                    {% for cliente in ranking %}
-                        <li class="ranking-item">
-                            <span class="posicao">#{{ loop.index }}</span>
-                            <span class="nome">{{ cliente[1] }}</span>
-                            <span class="instagram">
-                                {% if cliente[2] %}
-                                    <a href="https://instagram.com/{{ cliente[2] }}" target="_blank">@{{ cliente[2] }}</a>
-                                {% else %}
-                                    -
-                                {% endif %}
-                            </span>
-                            <span class="pontos"><strong>{{ cliente[3] }}</strong> check-ins</span>
-                        </li>
-                    {% endfor %}
-                </ul>
+                <div class="ranking-scroll">
+                    <div class="ranking-columns" aria-hidden="true">
+                        <span>#</span><span>Jogador</span><span>Instagram</span><span>Check-ins</span>
+                    </div>
+                    <ul class="ranking-list">
+                        {% for cliente in ranking %}
+                            <li class="ranking-item">
+                                <span class="posicao">#{{ loop.index }}</span>
+                                <span class="nome">{{ cliente[1] }}</span>
+                                <span class="instagram">
+                                    {% if cliente[2] %}
+                                        <a href="https://instagram.com/{{ cliente[2] }}" target="_blank" rel="noopener noreferrer">@{{ cliente[2] }}</a>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </span>
+                                <span class="pontos"><strong>{{ cliente[3] }}</strong> check-ins</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
             {% else %}
                 <p class="empty">Nenhum cliente encontrado ou as mesas estão abertas para o primeiro check-in!</p>
             {% endif %}
