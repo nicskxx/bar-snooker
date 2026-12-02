@@ -66,7 +66,7 @@ def admin_login():
         usuario = request.form["usuario"]
         senha = request.form["senha"]
 
-        if usuario == "admin" and senha == "bar123":
+        if usuario == "Nicolas2027" and senha == "Srsnooker@2027":
             session["admin_logado"] = True
             flash("Login realizado com sucesso!", "sucesso")
             return redirect(url_for("admin_painel"))
