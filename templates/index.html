@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bar & Snooker - Ranking Mensal</title>
+    <title>Tropicália Snooker Bar - Ranking & Check-in</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header>
-        <h1>🎱 Bar & Snooker</h1>
+        <h1>🎱👽 Tropicália Snooker Bar👽🎱</h1>
         <nav>
             <a href="{{ url_for('index') }}">Início / Pódio</a>
             <a href="{{ url_for('sobre') }}">Sobre o Jogo</a>
@@ -18,12 +18,12 @@
 
     <main class="container">
         <section class="hero">
-            <h2>🏆 Pódio do Mês</h2>
-            <p>Mostre que você é frequente, apareça no topo e ganhe moral no bar!</p>
+            <h2>🏆 Pódio Oficial do Mês</h2>
+            <p>Quem joga mais, aparece no topo! Mostra sua frequência nas mesas e craque seu @ no ranking.</p>
         </section>
 
         <section class="ranking-box">
-            <h3>Top Frequentes</h3>
+            <h3>🎱 Mestres do Bilhar (Top Frequentes)</h3>
             {% if ranking %}
                 <ul class="ranking-list">
                     {% for cliente in ranking %}
@@ -42,13 +42,13 @@
                     {% endfor %}
                 </ul>
             {% else %}
-                <p class="empty">Ainda não há clientes no ranking deste mês. Venha ao bar e faça seu primeiro check-in!</p>
+                <p class="empty">As mesas estão abertas! Faça seu primeiro check-in no caixa e comece a pontuar.</p>
             {% endif %}
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Bar & Snooker. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Tropicália Snooker Bar - Piracicaba/SP. Todos os direitos reservados.</p>
     </footer>
 </body>
 </html>
