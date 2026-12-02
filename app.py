@@ -40,10 +40,11 @@ def index():
         cursor.execute("UPDATE controle_mes SET mes_atual = %s WHERE id = 1;", (mes_atual_sistema,))
         conexao.commit()
 
-    # Busca os clientes ordenados pelos pontos do mês atual e o Instagram
+    # Busca apenas clientes com mais de 0 pontos, ordenados para o pódio
     cursor.execute("""
         SELECT id, nome, instagram, pontos_mes 
         FROM clientes 
+        WHERE pontos_mes > 0
         ORDER BY pontos_mes DESC, nome ASC 
         LIMIT 10;
     """)
@@ -75,7 +76,7 @@ def admin_login():
 
     return render_template("admin_login.html")
 
-# Rota para remover pontos/check-ins de um cliente específico
+# Rota para remover check-ins/pontos individualmente
 @app.route("/admin/remover/<int:cliente_id>", methods=["POST"])
 def admin_remover_ponto(cliente_id):
     if not session.get("admin_logado"):
@@ -89,21 +90,30 @@ def admin_remover_ponto(cliente_id):
     conexao = conectar()
     cursor = conexao.cursor()
 
-    # Usa GREATEST(0, ...) para garantir que os pontos nunca fiquem negativos
+    # Subtrai os pontos usando GREATEST para não descer abaixo de 0 na conta temporária
     cursor.execute("""
         UPDATE clientes 
         SET pontos_mes = GREATEST(0, pontos_mes - %s) 
-        WHERE id = %s;
+        WHERE id = %s 
+        RETURNING pontos_mes;
     """, (quantidade, cliente_id))
+    
+    resultado = cursor.fetchone()
+    
+    # Se após a remoção os pontos chegarem a 0, apaga o cliente do banco de dados
+    if resultado and resultado[0] <= 0:
+        cursor.execute("DELETE FROM clientes WHERE id = %s;", (cliente_id,))
+        flash("Cliente removido por zerar os pontos!", "sucesso")
+    else:
+        flash("Check-in removido com sucesso!", "sucesso")
 
     conexao.commit()
     cursor.close()
     conexao.close()
 
-    flash("Check-in removido com sucesso!", "sucesso")
     return redirect(url_for("admin_painel"))
 
-# 4. Painel Administrativo: Gerenciar Check-ins, Cadastros, Busca e Ações Rápidas
+# 4. Painel Administrativo Único: Gerenciar Check-ins, Cadastros, Edição e Listagem
 @app.route("/admin/painel", methods=["GET", "POST"])
 def admin_painel():
     if not session.get("admin_logado"):
@@ -113,9 +123,26 @@ def admin_painel():
     cursor = conexao.cursor()
 
     if request.method == "POST":
-        # Verifica se a requisição veio do botão rápido '+1' da tabela
+        # Ação 1: Atualização manual de pontos direto pelo painel
+        cliente_id_atualizar = request.form.get("cliente_id_atualizar")
+        if cliente_id_atualizar:
+            try:
+                novos_pontos = int(request.form.get("pontos", 0))
+            except ValueError:
+                novos_pontos = 0
+
+            if novos_pontos <= 0:
+                # Se zerou ou ficou negativo, apaga o registro do banco Neon
+                cursor.execute("DELETE FROM clientes WHERE id = %s;", (cliente_id_atualizar,))
+                flash("Cliente apagado do sistema por zerar os pontos.", "sucesso")
+            else:
+                # Atualiza com o novo valor de pontos_mes
+                cursor.execute("UPDATE clientes SET pontos_mes = %s WHERE id = %s;", (novos_pontos, cliente_id_atualizar))
+                flash("Pontuação atualizada com sucesso!", "sucesso")
+            conexao.commit()
+
+        # Ação 2: Botão rápido '+1' da tabela
         cliente_id_acao = request.form.get("cliente_id_acao")
-        
         if cliente_id_acao:
             cursor.execute("SELECT id, nome FROM clientes WHERE id = %s;", (cliente_id_acao,))
             cliente = cursor.fetchone()
@@ -140,56 +167,66 @@ def admin_painel():
                     cursor.execute("UPDATE clientes SET pontos_mes = pontos_mes + 1 WHERE id = %s;", (c_id,))
                     conexao.commit()
                     flash(f"Check-in de {c_nome} registrado com sucesso! +1 ponto.", "sucesso")
-        else:
-            # Cadastro de novo cliente ou checagem pelo formulário principal
-            nome_cliente = request.form.get("nome", "").strip()
-            telefone = request.form.get("telefone", "").strip()
-            instagram = request.form.get("instagram", "").strip().lstrip("@")
 
-            if nome_cliente and telefone:
-                cursor.execute("SELECT id, pontos_mes FROM clientes WHERE telefone = %s;", (telefone,))
-                cliente = cursor.fetchone()
+        # Ação 3: Cadastro de novo cliente ou checagem pelo formulário principal
+        nome_cliente = request.form.get("nome", "").strip()
+        telefone = request.form.get("telefone", "").strip()
+        instagram = request.form.get("instagram", "").strip().lstrip("@")
 
-                if cliente:
-                    cliente_id, pontos_atuais = cliente
-                    cursor.execute("SELECT data_hora FROM checkins WHERE cliente_id = %s ORDER BY data_hora DESC LIMIT 1;", (cliente_id,))
-                    ultimo_checkin = cursor.fetchone()
+        if nome_cliente and telefone:
+            cursor.execute("SELECT id, pontos_mes FROM clientes WHERE telefone = %s;", (telefone,))
+            cliente = cursor.fetchone()
 
-                    agora = datetime.now()
-                    pode_pontuar = True
+            if cliente:
+                cliente_id, pontos_atuais = cliente
+                cursor.execute("SELECT data_hora FROM checkins WHERE cliente_id = %s ORDER BY data_hora DESC LIMIT 1;", (cliente_id,))
+                ultimo_checkin = cursor.fetchone()
 
-                    if ultimo_checkin:
-                        tempo_decorrido = agora - ultimo_checkin[0]
-                        if tempo_decorrido < timedelta(hours=14):
-                            pode_pontuar = False
-                            horas_faltantes = 14 - (tempo_decorrido.total_seconds() / 3600)
-                            flash(f"Ainda faltam aproximadamente {horas_faltantes:.1f} horas para este cliente fazer um novo check-in!", "erro")
+                agora = datetime.now()
+                pode_pontuar = True
 
-                    if pode_pontuar:
-                        cursor.execute("INSERT INTO checkins (cliente_id, data_hora) VALUES (%s, %s);", (cliente_id, agora))
-                        if instagram:
-                            cursor.execute("UPDATE clientes SET pontos_mes = pontos_mes + 1, instagram = %s WHERE id = %s;", (instagram, cliente_id))
-                        else:
-                            cursor.execute("UPDATE clientes SET pontos_mes = pontos_mes + 1 WHERE id = %s;", (cliente_id,))
-                        conexao.commit()
-                        flash(f"Check-in de {nome_cliente} registrado com sucesso! +1 ponto.", "sucesso")
-                else:
-                    cursor.execute("""
-                        INSERT INTO clientes (nome, telefone, instagram, pontos_mes) 
-                        VALUES (%s, %s, %s, 1) RETURNING id;
-                    """, (nome_cliente, telefone, instagram if instagram else None))
-                    cliente_id = cursor.fetchone()[0]
-                    
-                    cursor.execute("INSERT INTO checkins (cliente_id, data_hora) VALUES (%s, %s);", (cliente_id, datetime.now()))
+                if ultimo_checkin:
+                    tempo_decorrido = agora - ultimo_checkin[0]
+                    if tempo_decorrido < timedelta(hours=14):
+                        pode_pontuar = False
+                        horas_faltantes = 14 - (tempo_decorrido.total_seconds() / 3600)
+                        flash(f"Ainda faltam aproximadamente {horas_faltantes:.1f} horas para este cliente fazer um novo check-in!", "erro")
+
+                if pode_pontuar:
+                    cursor.execute("INSERT INTO checkins (cliente_id, data_hora) VALUES (%s, %s);", (cliente_id, agora))
+                    if instagram:
+                        cursor.execute("UPDATE clientes SET pontos_mes = pontos_mes + 1, instagram = %s WHERE id = %s;", (instagram, cliente_id))
+                    else:
+                        cursor.execute("UPDATE clientes SET pontos_mes = pontos_mes + 1 WHERE id = %s;", (cliente_id,))
                     conexao.commit()
-                    flash(f"Novo cliente {nome_cliente} cadastrado e check-in registrado!", "sucesso")
+                    flash(f"Check-in de {nome_cliente} registrado com sucesso! +1 ponto.", "sucesso")
+            else:
+                cursor.execute("""
+                    INSERT INTO clientes (nome, telefone, instagram, pontos_mes) 
+                    VALUES (%s, %s, %s, 1) RETURNING id;
+                """, (nome_cliente, telefone, instagram if instagram else None))
+                cliente_id = cursor.fetchone()[0]
+                
+                cursor.execute("INSERT INTO checkins (cliente_id, data_hora) VALUES (%s, %s);", (cliente_id, datetime.now()))
+                conexao.commit()
+                flash(f"Novo cliente {nome_cliente} cadastrado e check-in registrado!", "sucesso")
 
-    # Sistema de busca por nome na listagem
+    # Sistema de busca por nome na listagem (ocultando quem tem 0 pontos)
     busca = request.args.get("busca", "").strip()
     if busca:
-        cursor.execute("SELECT id, nome, telefone, instagram, pontos_mes FROM clientes WHERE nome ILIKE %s ORDER BY nome;", (f"%{busca}%",))
+        cursor.execute("""
+            SELECT id, nome, telefone, instagram, pontos_mes 
+            FROM clientes 
+            WHERE pontos_mes > 0 AND nome ILIKE %s 
+            ORDER BY nome;
+        """, (f"%{busca}%",))
     else:
-        cursor.execute("SELECT id, nome, telefone, instagram, pontos_mes FROM clientes ORDER BY nome;")
+        cursor.execute("""
+            SELECT id, nome, telefone, instagram, pontos_mes 
+            FROM clientes 
+            WHERE pontos_mes > 0 
+            ORDER BY nome;
+        """)
         
     clientes = cursor.fetchall()
 

@@ -477,3 +477,27 @@ footer {
         height: 350px;
     }
 }
+
+/* ==========================================================
+   TABELA COM SCROLL APÓS 20 ITENS
+   ========================================================== */
+.list-section {
+    max-height: 650px; /* Altura máxima da seção da tabela */
+    display: flex;
+    flex-direction: column;
+}
+
+.list-section table {
+    display: block;
+    max-height: 480px; /* Limita a altura da tabela em si (aprox. 15 a 20 linhas) */
+    overflow-y: auto;  /* Ativa a barra de rolagem vertical */
+    border-collapse: collapse;
+}
+
+/* Mantém o cabeçalho fixo no topo enquanto rola a tabela */
+.list-section thead th {
+    position: sticky;
+    top: 0;
+    background-color: #0e0a1e;
+    z-index: 5;
+}
