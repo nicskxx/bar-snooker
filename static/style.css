@@ -1,4 +1,6 @@
-/* Tema Neon Alien (Azul, Roxo e Verde Radioativo) */
+/* ==========================================================
+   TROPICÁLIA / SR. SNOOKER - TEMA NEON ALIEN APEX
+   ========================================================== */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,36 +9,40 @@
 }
 
 body {
-    background-color: #070510; /* Fundo espacial bem escuro */
-    background-image: radial-gradient(circle at top right, rgba(157, 0, 255, 0.15), transparent 45%),
-                      radial-gradient(circle at bottom left, rgba(0, 243, 255, 0.12), transparent 45%);
+    background-color: #05030a;
+    background-image: radial-gradient(circle at 15% 15%, rgba(157, 0, 255, 0.18), transparent 40%),
+                      radial-gradient(circle at 85% 85%, rgba(0, 243, 255, 0.15), transparent 40%),
+                      radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.05), transparent 60%);
     color: #e8f0ff;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
-/* Cabeçalho Neon */
+/* Cabeçalho Cyberpunk / Neon */
 header {
-    background-color: rgba(12, 9, 26, 0.92);
+    background-color: rgba(9, 6, 20, 0.95);
     border-bottom: 2px solid #9d00ff;
-    box-shadow: 0 0 20px rgba(157, 0, 255, 0.45);
+    box-shadow: 0 0 25px rgba(157, 0, 255, 0.5);
     padding: 20px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 header h1 {
-    color: #39ff14; /* Verde Alien Neon */
-    font-size: 1.9rem;
-    text-shadow: 0 0 8px rgba(57, 255, 20, 0.7), 0 0 18px rgba(57, 255, 20, 0.4);
+    color: #39ff14; /* Verde Alien Radioativo */
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.8), 0 0 20px rgba(57, 255, 20, 0.4);
     letter-spacing: 1px;
 }
 
 nav a {
-    color: #00f3ff; /* Azul Neon */
+    color: #00f3ff; /* Azul Neon Elétrico */
     text-decoration: none;
     margin-left: 22px;
     font-weight: 600;
@@ -45,53 +51,77 @@ nav a {
 
 nav a:hover {
     color: #39ff14;
-    text-shadow: 0 0 10px rgba(57, 255, 20, 0.8);
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.9);
 }
 
 .container {
-    max-width: 920px;
+    max-width: 960px;
     margin: 40px auto;
     padding: 0 20px;
     flex: 1;
     width: 100%;
 }
 
-/* Títulos Principais */
+/* Seção Hero / Títulos */
 .hero {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 .hero h2 {
     color: #00f3ff;
-    font-size: 2.4rem;
+    font-size: 2.3rem;
     margin-bottom: 10px;
-    text-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 25px rgba(157, 0, 255, 0.5);
+    text-shadow: 0 0 12px rgba(0, 243, 255, 0.7), 0 0 25px rgba(157, 0, 255, 0.4);
 }
 
 .hero p {
-    color: #b8a8d8;
+    color: #bfa8e6;
     font-size: 1.1rem;
 }
 
-/* Caixa do Pódio / Ranking */
-.ranking-box {
-    background-color: rgba(16, 12, 34, 0.88);
-    border: 2px solid #00f3ff;
+/* Banner do Prêmio */
+.premio-banner {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.12), rgba(16, 12, 34, 0.9));
+    border: 2px dashed #ffd700;
     border-radius: 14px;
-    padding: 30px;
-    box-shadow: 0 0 25px rgba(0, 243, 255, 0.25), inset 0 0 15px rgba(157, 0, 255, 0.15);
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 35px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
 }
 
-.ranking-box h3 {
+.premio-banner h3 {
+    color: #ffd700;
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+
+.premio-banner p {
+    color: #ffeaa7;
+    font-size: 1rem;
+}
+
+/* Caixa do Pódio e Blocos */
+.ranking-box, .form-section, .list-section, .card-info, .login-box {
+    background-color: rgba(14, 10, 30, 0.92);
+    border: 2px solid #9d00ff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(157, 0, 255, 0.25), inset 0 0 20px rgba(0, 243, 255, 0.05);
+}
+
+.ranking-box h3, .form-section h3, .list-section h3 {
     color: #39ff14;
     margin-bottom: 20px;
-    border-bottom: 1px solid rgba(157, 0, 255, 0.5);
+    border-bottom: 1px solid rgba(157, 0, 255, 0.4);
     padding-bottom: 12px;
     text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
-    font-size: 1.3rem;
+    font-size: 1.35rem;
 }
 
+/* Itens do Ranking */
 .ranking-list {
     list-style: none;
 }
@@ -100,46 +130,46 @@ nav a:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 14px;
-    margin-bottom: 10px;
-    background-color: rgba(25, 18, 52, 0.6);
-    border-radius: 8px;
-    border: 1px solid rgba(157, 0, 255, 0.25);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    background-color: rgba(22, 15, 48, 0.7);
+    border-radius: 10px;
+    border: 1px solid rgba(157, 0, 255, 0.3);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ranking-item:hover {
-    transform: translateX(4px);
-    box-shadow: 0 0 12px rgba(0, 243, 255, 0.3);
+    transform: translateX(5px);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
 }
 
-/* Destaque Top 3 com Neon Intenso */
+/* Destaque Top 3 com Pegada Neon Alien/Feltro */
 .ranking-item:nth-child(1) {
-    background: linear-gradient(90deg, rgba(57, 255, 20, 0.18), rgba(16, 12, 34, 0.8));
+    background: linear-gradient(90deg, rgba(57, 255, 20, 0.22), rgba(16, 12, 34, 0.85));
     border: 1px solid #39ff14;
     border-left: 6px solid #39ff14;
-    box-shadow: 0 0 18px rgba(57, 255, 20, 0.35);
+    box-shadow: 0 0 22px rgba(57, 255, 20, 0.4);
 }
 
 .ranking-item:nth-child(2) {
-    background: linear-gradient(90deg, rgba(0, 243, 255, 0.16), rgba(16, 12, 34, 0.8));
+    background: linear-gradient(90deg, rgba(0, 243, 255, 0.2), rgba(16, 12, 34, 0.85));
     border: 1px solid #00f3ff;
     border-left: 6px solid #00f3ff;
-    box-shadow: 0 0 14px rgba(0, 243, 255, 0.25);
+    box-shadow: 0 0 18px rgba(0, 243, 255, 0.3);
 }
 
 .ranking-item:nth-child(3) {
-    background: linear-gradient(90deg, rgba(157, 0, 255, 0.2), rgba(16, 12, 34, 0.8));
+    background: linear-gradient(90deg, rgba(157, 0, 255, 0.25), rgba(16, 12, 34, 0.85));
     border: 1px solid #b84dff;
     border-left: 6px solid #b84dff;
-    box-shadow: 0 0 14px rgba(157, 0, 255, 0.3);
+    box-shadow: 0 0 18px rgba(157, 0, 255, 0.35);
 }
 
 .posicao {
     font-weight: 800;
     color: #39ff14;
     width: 45px;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
 }
 
@@ -147,11 +177,7 @@ nav a:hover {
     flex: 1;
     font-weight: 600;
     color: #ffffff;
-    font-size: 1.05rem;
-}
-
-.instagram {
-    margin-right: 25px;
+    font-size: 1.1rem;
 }
 
 .instagram a {
@@ -162,15 +188,15 @@ nav a:hover {
 }
 
 .instagram a:hover {
-    color: #d580ff;
-    text-shadow: 0 0 8px rgba(213, 128, 255, 0.8);
+    color: #39ff14;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.8);
 }
 
 .pontos {
     color: #39ff14;
     font-size: 0.95rem;
-    background-color: rgba(57, 255, 20, 0.1);
-    padding: 5px 12px;
+    background-color: rgba(57, 255, 20, 0.12);
+    padding: 6px 14px;
     border-radius: 20px;
     border: 1px solid rgba(57, 255, 20, 0.4);
 }
@@ -178,68 +204,13 @@ nav a:hover {
 .empty {
     text-align: center;
     color: #9b8cb8;
-    padding: 25px;
-}
-
-/* Página Sobre Nós */
-.card-info {
-    background-color: rgba(16, 12, 34, 0.9);
     padding: 30px;
-    border-radius: 14px;
-    border: 2px solid #9d00ff;
-    box-shadow: 0 0 20px rgba(157, 0, 255, 0.25);
-    line-height: 1.7;
 }
 
-.card-info ul {
-    margin-top: 15px;
-    padding-left: 20px;
-}
-
-.card-info li {
-    margin-bottom: 12px;
-}
-
-.card-info strong {
-    color: #39ff14;
-}
-
-/* Tela de Login */
-.login-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-
-.login-box {
-    background-color: rgba(16, 12, 34, 0.95);
-    padding: 40px;
-    border-radius: 14px;
-    border: 2px solid #00f3ff;
-    width: 100%;
-    max-width: 400px;
-    box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
-}
-
-.login-box h2 {
-    color: #39ff14;
-    margin-bottom: 25px;
-    text-align: center;
-    text-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
-}
-
-.login-box a {
-    color: #00f3ff;
-    text-decoration: none;
-    display: inline-block;
-    margin-top: 15px;
-}
-
-/* Formulários e Botões Neon */
+/* Formulários e Inputs */
 form label {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     color: #00f3ff;
     font-size: 0.9rem;
     font-weight: 600;
@@ -247,28 +218,30 @@ form label {
 
 form input {
     width: 100%;
-    padding: 12px;
+    padding: 12px 14px;
     margin-bottom: 20px;
-    background-color: #0d0a1f;
+    background-color: #070510;
     border: 1px solid #9d00ff;
-    border-radius: 6px;
+    border-radius: 8px;
     color: #ffffff;
+    font-size: 1rem;
     transition: all 0.3s;
 }
 
 form input:focus {
     border-color: #39ff14;
-    box-shadow: 0 0 12px rgba(57, 255, 20, 0.45);
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.5);
     outline: none;
 }
 
+/* Botões Cyberpunk */
 .btn {
     width: 100%;
-    padding: 13px;
-    background: linear-gradient(90deg, #9d00ff, #00c3ff);
+    padding: 14px;
+    background: linear-gradient(90deg, #9d00ff, #00f3ff);
     color: #ffffff;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     font-weight: bold;
     font-size: 1rem;
     cursor: pointer;
@@ -280,16 +253,16 @@ form input:focus {
 
 .btn:hover {
     background: linear-gradient(90deg, #39ff14, #00f3ff);
-    color: #070510;
-    box-shadow: 0 0 20px rgba(57, 255, 20, 0.7);
+    color: #05030a;
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.8);
 }
 
 /* Alertas */
 .alert {
-    padding: 12px;
-    border-radius: 6px;
+    padding: 14px;
+    border-radius: 8px;
     margin-bottom: 20px;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     text-align: center;
     font-weight: 600;
 }
@@ -298,14 +271,14 @@ form input:focus {
     background-color: rgba(57, 255, 20, 0.15);
     border: 1px solid #39ff14;
     color: #39ff14;
-    box-shadow: 0 0 12px rgba(57, 255, 20, 0.25);
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
 }
 
 .alert.erro {
     background-color: rgba(255, 0, 85, 0.18);
     border: 1px solid #ff0055;
     color: #ff4d88;
-    box-shadow: 0 0 12px rgba(255, 0, 85, 0.25);
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.3);
 }
 
 /* Painel Admin Grid & Tabelas */
@@ -321,20 +294,6 @@ form input:focus {
     }
 }
 
-.form-section, .list-section {
-    background-color: rgba(16, 12, 34, 0.9);
-    padding: 25px;
-    border-radius: 14px;
-    border: 1px solid #9d00ff;
-    box-shadow: 0 0 20px rgba(157, 0, 255, 0.2);
-}
-
-.form-section h3, .list-section h3 {
-    color: #39ff14;
-    margin-bottom: 18px;
-    text-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
-}
-
 table {
     width: 100%;
     border-collapse: collapse;
@@ -342,7 +301,7 @@ table {
 }
 
 th, td {
-    padding: 12px 10px;
+    padding: 14px 10px;
     text-align: left;
     border-bottom: 1px solid rgba(157, 0, 255, 0.3);
     font-size: 0.9rem;
@@ -355,14 +314,27 @@ th {
     letter-spacing: 0.5px;
 }
 
+/* Botões de Ação na Tabela */
 .btn-acao {
-    padding: 6px 12px;
+    padding: 7px 12px;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     font-weight: bold;
     cursor: pointer;
     font-size: 0.85rem;
     transition: all 0.3s;
+}
+
+.btn-adicionar {
+    background-color: rgba(57, 255, 20, 0.2);
+    border: 1px solid #39ff14;
+    color: #39ff14;
+}
+
+.btn-adicionar:hover {
+    background-color: #39ff14;
+    color: #05030a;
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.7);
 }
 
 .btn-remover {
@@ -374,32 +346,16 @@ th {
 .btn-remover:hover {
     background-color: #ff0055;
     color: #ffffff;
-    box-shadow: 0 0 12px rgba(255, 0, 85, 0.6);
+    box-shadow: 0 0 12px rgba(255, 0, 85, 0.7);
 }
 
 /* Rodapé */
 footer {
     text-align: center;
-    padding: 20px;
-    background-color: #0c091a;
+    padding: 25px;
+    background-color: #090614;
     color: #8a7ca8;
     font-size: 0.85rem;
     border-top: 1px solid rgba(157, 0, 255, 0.4);
     margin-top: auto;
-}
-/* Adicionando detalhes com a clássica cor de feltro de mesa de sinuca misturada com Neon */
-.ranking-box {
-    background-color: rgba(16, 12, 34, 0.9);
-    border: 2px solid #00f3ff;
-    border-radius: 14px;
-    padding: 30px;
-    box-shadow: 0 0 25px rgba(0, 243, 255, 0.25), inset 0 0 25px rgba(0, 100, 50, 0.15); /* Reflexo sutil verde mesa de sinuca */
-}
-
-/* O primeiro lugar ganha um brilho especial estilo "Giz de Tacos / Campeão da Mesa" */
-.ranking-item:nth-child(1) {
-    background: linear-gradient(90deg, rgba(57, 255, 20, 0.22), rgba(16, 12, 34, 0.85));
-    border: 1px solid #39ff14;
-    border-left: 6px solid #39ff14;
-    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
 }

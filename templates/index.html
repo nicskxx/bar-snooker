@@ -3,15 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sr Snooker Bar - Ranking & Check-in</title>
+    <title>Tropicália Snooker Bar - Ranking & Check-in</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <!-- Carrossel de Fundo com Overlay de Sombra -->
+    <div class="bg-carousel">
+        <div class="bg-slide active" style="background-image: url('{{ url_for('static', filename='img/bar1.jpg') }}');"></div>
+        <div class="bg-slide" style="background-image: url('{{ url_for('static', filename='img/bar2.jpg') }}');"></div>
+        <div class="bg-slide" style="background-image: url('{{ url_for('static', filename='img/bar3.jpg') }}');"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
     <header>
-        <h1>🎱👽Sr Snooker Bar👽🎱</h1>
+        <h1>🎱 Tropicália Snooker Bar</h1>
         <nav>
             <a href="{{ url_for('index') }}">Início / Pódio</a>
-            <a href="{{ url_for('sobre') }}">Sobre o Jogo</a>
+            <a href="{{ url_for('sobre') }}">Sobre o Bar</a>
             <a href="{{ url_for('admin_login') }}">Área do Admin</a>
         </nav>
     </header>
@@ -22,10 +30,9 @@
             <p>Quem joga mais, aparece no topo! Mostre sua frequência nas mesas e crave seu @ no ranking.</p>
         </section>
 
-        <!-- Banner de Premiação em Destaque -->
         <div class="premio-banner">
-            <h3>🎁 PREMIAÇÃO DO MÊS 🎁</h3>
-            <p>Para o 1º colocado do mês, um premio será divulgado antes da competição começar em todo Inico de mês! </p>
+            <h3>🎁 PREMIAÇÃO DO MÊS</h3>
+            <p>O 1º colocado do pódio ganha uma rodada especial de porções + fichas grátis para as mesas de sinuca!</p>
         </div>
 
         <section class="ranking-box">
@@ -56,5 +63,8 @@
     <footer>
         <p>&copy; 2026 Tropicália Snooker Bar - Piracicaba/SP. Todos os direitos reservados.</p>
     </footer>
+
+   
+    <script src="{{ url_for('static', filename='js/carrossel.js') }}"></script>
 </body>
 </html>
