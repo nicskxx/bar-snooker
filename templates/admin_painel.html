@@ -9,8 +9,10 @@
 <body>
     <header>
         <h1>🎱 Painel Administrativo</h1>
-        <nav>
-            <a href="{{ url_for('index') }}" target="_blank">Ver Site</a>
+        <nav aria-label="Navegação principal">
+            <a href="{{ url_for('index') }}" target="_blank" rel="noopener noreferrer">Ver Site</a>
+            <a class="nav-podio" href="{{ url_for('podio') }}" target="_blank" rel="noopener noreferrer">Pódio do Mês</a>
+            <a href="{{ url_for('sobre') }}" target="_blank" rel="noopener noreferrer">Sobre o Bar</a>
             <a href="{{ url_for('admin_logout') }}">Sair</a>
         </nav>
     </header>

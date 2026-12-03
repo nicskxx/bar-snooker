@@ -12,9 +12,14 @@ DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://neondb_owner:npg_aQB
 def conectar():
     return psycopg2.connect(DATABASE_URL)
 
-# 1. Rota Principal: Pódio do Mês + Reset Automático na Virada do Mês
+# 1. Página inicial institucional
 @app.route("/")
 def index():
+    return render_template("index.html")
+
+# 2. Pódio do mês + reset automático na virada do mês
+@app.route("/podio")
+def podio():
     conexao = conectar()
     cursor = conexao.cursor()
 
@@ -38,26 +43,36 @@ def index():
         cursor.execute("UPDATE controle_mes SET mes_atual = %s WHERE id = 1;", (mes_atual_sistema,))
         conexao.commit()
 
-    cursor.execute("""
-        SELECT id, nome, instagram, pontos_mes 
-        FROM clientes 
-        WHERE pontos_mes > 0
-        ORDER BY pontos_mes DESC, nome ASC 
-        LIMIT 10;
-    """)
+    busca = request.args.get("busca", "").strip()
+    if busca:
+        cursor.execute("""
+            SELECT id, nome, instagram, pontos_mes
+            FROM clientes
+            WHERE pontos_mes > 0 AND nome ILIKE %s
+            ORDER BY pontos_mes DESC, nome ASC
+            LIMIT 10;
+        """, (f"%{busca}%",))
+    else:
+        cursor.execute("""
+            SELECT id, nome, instagram, pontos_mes
+            FROM clientes
+            WHERE pontos_mes > 0
+            ORDER BY pontos_mes DESC, nome ASC
+            LIMIT 10;
+        """)
     ranking = cursor.fetchall()
 
     cursor.close()
     conexao.close()
     
-    return render_template("index.html", ranking=ranking)
+    return render_template("podio.html", ranking=ranking, busca=busca)
 
-# 2. Rota Sobre Nós / Como Funciona
+# 3. Rota Sobre Nós / Como Funciona
 @app.route("/sobre")
 def sobre():
     return render_template("sobre.html")
 
-# 3. Painel Administrativo: Login do Admin
+# 4. Painel Administrativo: Login do Admin
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
@@ -108,7 +123,7 @@ def admin_remover_ponto(cliente_id):
 
     return redirect(url_for("admin_painel"))
 
-# 4. Painel Administrativo Único: Gerenciar Check-ins, Cadastros, Edição e Listagem
+# 5. Painel Administrativo Único: Gerenciar Check-ins, Cadastros, Edição e Listagem
 @app.route("/admin/painel", methods=["GET", "POST"])
 def admin_painel():
     if not session.get("admin_logado"):
@@ -224,7 +239,7 @@ def admin_painel():
 
     return render_template("admin_painel.html", clientes=clientes, busca=busca)
 
-# 5. Logout do Admin
+# 6. Logout do Admin
 @app.route("/admin/logout")
 def admin_logout():
     session.clear()
