@@ -38,12 +38,12 @@
             </div>
 
             {% if category.images %}
-            <div class="carousel-container category-carousel" aria-label="Galeria de bebidas">
+            <div class="carousel-container category-carousel" aria-label="{{ category.gallery_label }}">
                 <div class="carousel-track-container">
                     <ul class="carousel-track">
                         {% for image in category.images %}
                         <li class="carousel-slide{% if loop.first %} current-slide{% endif %}">
-                            <img src="{{ url_for('static', filename='img/' ~ image[0]) }}" alt="{{ image[1] }}">
+                            <img src="{{ url_for('static', filename='img/' ~ image[0]) }}" alt="{{ image[1] }}" loading="{{ 'eager' if loop.first else 'lazy' }}">
                         </li>
                         {% endfor %}
                     </ul>

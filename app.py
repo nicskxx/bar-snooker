@@ -85,6 +85,7 @@ def bebidas():
             "heading": "Um brinde ao seu momento",
             "description": "As bebidas fazem parte da experiência no SR Snooker Bar. Confira alguns registros e conheça as opções disponíveis durante a sua visita.",
             "note": "A disponibilidade pode variar. Consulte a equipe no bar.",
+            "gallery_label": "Galeria de bebidas",
             "icon": "🥤",
             "visual_text": "Bebidas para acompanhar a conversa, a partida e cada encontro.",
             "images": [
@@ -95,6 +96,8 @@ def bebidas():
                 ("drink5.jpg", "Duas bebidas da casa"),
                 ("drink6.jpg", "Bebidas servidas para compartilhar"),
                 ("drink7.jpg", "Bebidas geladas servidas no SR Snooker Bar"),
+                ("drink8.jpg", "Amigos com bebidas da casa"),
+                ("drink9.jpg", "Drink servido no SR Snooker Bar"),
             ],
         },
     )
@@ -111,9 +114,17 @@ def porcoes():
             "heading": "Mais sabor para curtir a noite",
             "description": "No SR Snooker Bar, você encontra porções para compartilhar e lanches para acompanhar a conversa, a partida e os encontros com os amigos.",
             "note": "Consulte a equipe para conhecer as opções disponíveis no cardápio.",
+            "gallery_label": "Galeria de lanches",
             "icon": "🍽️",
             "visual_text": "Porções para dividir e lanches para aproveitar no seu ritmo.",
-            "images": [],
+            "images": [
+                ("lanches1.jpg", "Lanche servido no SR Snooker Bar"),
+                ("lanches2.jpg", "Lanche da casa"),
+                ("lanches3.jpg", "Opção de lanche do bar"),
+                ("lanches4.jpg", "Lanche preparado para compartilhar"),
+                ("lanches5.jpg", "Lanche servido no salão"),
+                ("lanches6.jpg", "Mais opções de lanches do SR Snooker Bar"),
+            ],
         },
     )
 
