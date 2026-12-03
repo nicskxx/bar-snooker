@@ -72,7 +72,70 @@ def podio():
 def sobre():
     return render_template("sobre.html")
 
-# 4. Painel Administrativo: Login do Admin
+# 4. Páginas das experiências do bar
+@app.route("/bebidas")
+def bebidas():
+    return render_template(
+        "categoria.html",
+        current_page="bebidas",
+        category={
+            "title": "Bebidas",
+            "eyebrow": "Para acompanhar a noite",
+            "intro": "Uma bebida gelada, um brinde entre amigos e bons momentos ao redor da mesa.",
+            "heading": "Um brinde ao seu momento",
+            "description": "As bebidas fazem parte da experiência no SR Snooker Bar. Confira alguns registros e conheça as opções disponíveis durante a sua visita.",
+            "note": "A disponibilidade pode variar. Consulte a equipe no bar.",
+            "icon": "🥤",
+            "visual_text": "Bebidas para acompanhar a conversa, a partida e cada encontro.",
+            "images": [
+                ("drink1.jpg", "Bebida com frutas servida no SR Snooker Bar"),
+                ("drink2.jpg", "Bebida da casa em destaque no salão"),
+                ("drink3.jpg", "Drink cítrico servido no bar"),
+                ("drink4.jpg", "Drink amarelo com limão"),
+                ("drink5.jpg", "Duas bebidas da casa"),
+                ("drink6.jpg", "Bebidas servidas para compartilhar"),
+                ("drink7.jpg", "Bebidas geladas servidas no SR Snooker Bar"),
+            ],
+        },
+    )
+
+@app.route("/porcoes")
+def porcoes():
+    return render_template(
+        "categoria.html",
+        current_page="porcoes",
+        category={
+            "title": "Porções",
+            "eyebrow": "Para dividir à mesa",
+            "intro": "Uma pausa saborosa entre uma jogada e outra, sempre melhor na companhia dos amigos.",
+            "heading": "Mais sabor entre uma jogada e outra",
+            "description": "As porções fazem parte dos encontros no SR Snooker Bar: chegam à mesa para acompanhar a conversa, a partida e os momentos compartilhados.",
+            "note": "Consulte a equipe para conhecer as opções disponíveis no cardápio.",
+            "icon": "🍽️",
+            "visual_text": "Boa conversa, mesa cheia e momentos para compartilhar.",
+            "images": [],
+        },
+    )
+
+@app.route("/narguiles")
+def narguiles():
+    return render_template(
+        "categoria.html",
+        current_page="narguiles",
+        category={
+            "title": "Narguilés",
+            "eyebrow": "Desacelere e aproveite",
+            "intro": "Um espaço para curtir a conversa, relaxar e aproveitar a noite no seu ritmo.",
+            "heading": "Seu momento, sem pressa",
+            "description": "No SR Snooker Bar, a experiência também inclui narguilé para quem quer aproveitar o encontro com tranquilidade e boa companhia.",
+            "note": "Consulte a equipe sobre as opções e a disponibilidade.",
+            "icon": "☁",
+            "visual_text": "Um convite para relaxar e aproveitar a companhia.",
+            "images": [],
+        },
+    )
+
+# 5. Painel Administrativo: Login do Admin
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça a história e as experiências do SR Snooker Bar: porções, bebidas, narguilé e boas partidas em Piracicaba.">
     <title>Sobre o Bar - SR Snooker Bar</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -12,68 +13,120 @@
         <nav aria-label="Navegação principal">
             <a href="{{ url_for('index') }}">Início</a>
             <a class="nav-podio" href="{{ url_for('podio') }}">Pódio do Mês</a>
-            <a href="{{ url_for('sobre') }}">Sobre o Bar</a>
+            <a href="{{ url_for('sobre') }}" aria-current="page">Sobre o Bar</a>
             <a href="{{ url_for('admin_login') }}">Área do Admin</a>
         </nav>
     </header>
 
-    <main class="container">
-        <section class="hero">
-            <h2>Conheça o SR Snooker Bar</h2>
-            <p>O ponto de encontro de Piracicaba para sinuca de qualidade, bons drinks, narguilé e aquela resenha de respeito.</p>
+    <main class="container about-container">
+        <section class="hero about-hero">
+            <p class="eyebrow">Um lugar para se encontrar</p>
+            <h2>Muito mais que uma partida.</h2>
+            <p>
+                No SR Snooker Bar, a diversão acontece ao redor da mesa — e continua
+                com boa conversa, sabores para compartilhar e momentos que dão vontade
+                de ficar mais um pouco.
+            </p>
+            <a class="btn about-hero-cta" href="#experiencias">Conheça o que temos</a>
         </section>
 
-        <!-- SEÇÃO LADO A LADO (Carrossel à Direita / Texto explicativo à Esquerda) -->
-        <div class="about-grid">
-            <!-- Texto explicativo do lado esquerdo -->
-            <div class="card-info about-text">
-                <h3>Como Funciona a Disputa nas Mesas?</h3>
-                <p>Aqui no <strong>SR Snooker Bar</strong>, frequentar o nosso espaço para aquela partida com os amigos rende reconhecimento no ranking oficial:</p>
-                <p class="experience-note"><span aria-hidden="true">✦</span> Mesas de sinuca, drinks da casa e sessões de narguilé num ambiente feito para relaxar e curtir a resenha.</p>
-                <ul>
-                    <li><strong>Como pontuar:</strong> A cada visita ao bar garantindo a sua mesa, o nosso operador registra o seu check-in.</li>
-                    <li><strong>A Regra das 14 Horas:</strong> Para manter a competição justa, é permitido registrar <strong>1 check-in a cada 14 horas</strong> por cliente.</li>
-                    <li><strong>O Pódio do Mês:</strong> No encerramento de cada mês, os maiores frequentadores levam a premiação e ficam coroados no topo do nosso site!</li>
-                </ul>
+        <section class="about-grid about-story" id="historia" aria-labelledby="story-title">
+            <div class="card-info about-text about-story-copy">
+                <p class="eyebrow">Como tudo começou</p>
+                <h3 id="story-title">Uma boa ideia. Uma mesa. Todo mundo junto.</h3>
+                <p>
+                    O SR Snooker Bar nasceu de uma ideia simples: criar um espaço onde
+                    uma partida pudesse ser o começo de uma ótima noite. Um lugar para
+                    reunir os amigos, jogar sem pressa e aproveitar a companhia.
+                </p>
+                <p>
+                    Essa vontade de receber bem é o que inspira a experiência do bar
+                    até hoje. Seja para uma revanche, uma conversa ou uma comemoração,
+                    cada visita tem espaço para virar uma boa lembrança.
+                </p>
+                <p class="experience-note">
+                    <span aria-hidden="true">✦</span>
+                    Sinuca, hospitalidade e bons momentos no mesmo lugar.
+                </p>
             </div>
 
-            <!-- Carrossel otimizado para fotos verticais do lado direito -->
-            <div class="carousel-container">
+            <div class="carousel-container" aria-label="Fotos do ambiente do SR Snooker Bar">
                 <div class="carousel-track-container">
                     <ul class="carousel-track">
                         <li class="carousel-slide current-slide">
-                            <img src="{{ url_for('static', filename='img/drink1.jpg') }}" alt="Ambiente do SR Snooker Bar">
+                            <img src="{{ url_for('static', filename='img/foto1.jpg') }}" alt="Salão do SR Snooker Bar com mesas de sinuca">
                         </li>
                         <li class="carousel-slide">
-                            <img src="{{ url_for('static', filename='img/drink2.jpg') }}" alt="Detalhes do ambiente do bar">
+                            <img src="{{ url_for('static', filename='img/foto2.jpg') }}" alt="Mesa de sinuca no salão do SR Snooker Bar">
                         </li>
-                        <li class="carousel-slide">
-                            <img src="{{ url_for('static', filename='img/drink3.jpg') }}" alt="Drinks servidos no bar">
-                        </li>
-                        <li class="carousel-slide">
-                            <img src="{{ url_for('static', filename='img/drink4.jpg') }}" alt="Bebidas da casa">
-                        </li>
-                        <li class="carousel-slide">
-                            <img src="{{ url_for('static', filename='img/drink5.jpg') }}" alt="Experiência no SR Snooker Bar">
-                        </li>
-                        <li class="carousel-slide">
-                            <img src="{{ url_for('static', filename='img/drink6.jpg') }}" alt="Espaço do SR Snooker Bar">
-                        </li>
-
                     </ul>
                 </div>
-                <!-- Botões de navegação -->
                 <button class="carousel-button carousel-button--left" type="button" aria-label="Foto anterior">&#10094;</button>
                 <button class="carousel-button carousel-button--right" type="button" aria-label="Próxima foto">&#10095;</button>
             </div>
-        </div>
+        </section>
+
+        <section class="about-offerings" id="experiencias" aria-labelledby="offerings-title">
+            <div class="about-section-heading">
+                <p class="eyebrow">O que temos</p>
+                <h2 id="offerings-title">Três jeitos de aproveitar.</h2>
+                <p>Escolha seu momento — ou aproveite os três na mesma visita.</p>
+            </div>
+
+            <div class="about-offerings-grid">
+                <a class="about-offering-card" href="{{ url_for('porcoes') }}">
+                    <span class="about-offering-number">01</span>
+                    <span class="about-offering-icon" aria-hidden="true">🍽️</span>
+                    <h3>Porções</h3>
+                    <p>
+                        Para pedir à mesa, compartilhar com a turma e deixar a partida
+                        ainda melhor.
+                    </p>
+                    <span class="about-offering-caption">Feitas para dividir</span>
+                </a>
+
+                <a class="about-offering-card" href="{{ url_for('bebidas') }}">
+                    <span class="about-offering-number">02</span>
+                    <span class="about-offering-icon" aria-hidden="true">🥤</span>
+                    <h3>Bebidas</h3>
+                    <p>
+                        Opções para acompanhar a conversa, brindar os bons momentos e
+                        curtir a noite no seu ritmo.
+                    </p>
+                    <span class="about-offering-caption">Para todos os brindes</span>
+                </a>
+
+                <a class="about-offering-card" href="{{ url_for('narguiles') }}">
+                    <span class="about-offering-number">03</span>
+                    <span class="about-offering-icon" aria-hidden="true">☁</span>
+                    <h3>Narguilés</h3>
+                    <p>
+                        Um momento para desacelerar, relaxar e aproveitar a companhia
+                        dos amigos.
+                    </p>
+                    <span class="about-offering-caption">No seu tempo</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="about-ranking" aria-labelledby="ranking-title">
+            <div>
+                <p class="eyebrow">A disputa também faz parte</p>
+                <h2 id="ranking-title">Sua próxima visita pode valer um lugar no pódio.</h2>
+                <p>
+                    A cada visita, um check-in pode somar pontos para o ranking do mês.
+                    É permitido registrar um check-in a cada 14 horas por cliente, e a
+                    classificação é renovada mensalmente.
+                </p>
+            </div>
+            <a class="btn" href="{{ url_for('podio') }}">Ver pódio do mês</a>
+        </section>
     </main>
 
     <footer>
         <p>&copy; 2026 SR Snooker Bar - Piracicaba/SP. Todos os direitos reservados.</p>
     </footer>
 
-    <!-- Script do Carrossel Automático -->
     <script src="{{ url_for('static', filename='js/carrossel-sobre.js') }}"></script>
 </body>
 </html>

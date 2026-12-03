@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ category.intro }}">
+    <title>{{ category.title }} - SR Snooker Bar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🎱 SR Snooker Bar</h1>
+        <nav aria-label="Navegação principal">
+            <a href="{{ url_for('index') }}">Início</a>
+            <a class="nav-podio" href="{{ url_for('podio') }}">Pódio do Mês</a>
+            <a href="{{ url_for('sobre') }}">Sobre o Bar</a>
+            <a href="{{ url_for('admin_login') }}">Área do Admin</a>
+        </nav>
+    </header>
+
+    <main class="container category-container">
+        <section class="hero about-hero category-hero">
+            <p class="eyebrow">{{ category.eyebrow }}</p>
+            <h2>{{ category.title }}</h2>
+            <p>{{ category.intro }}</p>
+        </section>
+
+        <section class="category-feature" aria-labelledby="category-heading">
+            <div class="card-info category-copy">
+                <p class="eyebrow">SR Snooker Bar</p>
+                <h3 id="category-heading">{{ category.heading }}</h3>
+                <p>{{ category.description }}</p>
+                <p class="experience-note">
+                    <span aria-hidden="true">✦</span>
+                    {{ category.note }}
+                </p>
+                <a class="btn btn-secondary" href="{{ url_for('sobre') }}#experiencias">Voltar às experiências</a>
+            </div>
+
+            {% if category.images %}
+            <div class="carousel-container category-carousel" aria-label="Galeria de bebidas">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track">
+                        {% for image in category.images %}
+                        <li class="carousel-slide{% if loop.first %} current-slide{% endif %}">
+                            <img src="{{ url_for('static', filename='img/' ~ image[0]) }}" alt="{{ image[1] }}">
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <button class="carousel-button carousel-button--left" type="button" aria-label="Foto anterior">&#10094;</button>
+                <button class="carousel-button carousel-button--right" type="button" aria-label="Próxima foto">&#10095;</button>
+            </div>
+            {% else %}
+            <div class="category-visual" aria-label="{{ category.title }} no SR Snooker Bar">
+                <span class="category-visual-icon" aria-hidden="true">{{ category.icon }}</span>
+                <p class="eyebrow">Uma experiência SR</p>
+                <p>{{ category.visual_text }}</p>
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="category-discover" aria-labelledby="discover-heading">
+            <div class="about-section-heading">
+                <p class="eyebrow">Conheça também</p>
+                <h2 id="discover-heading">Mais experiências no SR.</h2>
+            </div>
+            <div class="category-links">
+                <a class="category-link{% if current_page == 'porcoes' %} is-current{% endif %}" href="{{ url_for('porcoes') }}"{% if current_page == 'porcoes' %} aria-current="page"{% endif %}>
+                    <span aria-hidden="true">🍽️</span>
+                    <span>Porções</span>
+                    <span class="category-link-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="category-link{% if current_page == 'bebidas' %} is-current{% endif %}" href="{{ url_for('bebidas') }}"{% if current_page == 'bebidas' %} aria-current="page"{% endif %}>
+                    <span aria-hidden="true">🥤</span>
+                    <span>Bebidas</span>
+                    <span class="category-link-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="category-link{% if current_page == 'narguiles' %} is-current{% endif %}" href="{{ url_for('narguiles') }}"{% if current_page == 'narguiles' %} aria-current="page"{% endif %}>
+                    <span aria-hidden="true">☁</span>
+                    <span>Narguilés</span>
+                    <span class="category-link-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SR Snooker Bar - Piracicaba/SP. Todos os direitos reservados.</p>
+    </footer>
+
+    {% if category.images %}
+    <script src="{{ url_for('static', filename='js/carrossel-sobre.js') }}"></script>
+    {% endif %}
+</body>
+</html>
