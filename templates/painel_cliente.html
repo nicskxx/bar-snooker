@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Painel - SR Snooker Bar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="has-background-carousel">
+    <div class="bg-carousel" aria-hidden="true">
+        <div class="bg-slide active" style="background-image: url('{{ url_for('static', filename='img/foto2.jpg') }}');"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <header>
+        <h1>🎱 SR Snooker Bar</h1>
+        <nav aria-label="Navegação principal">
+            <a href="{{ url_for('index') }}">Início</a>
+            <a class="nav-podio" href="{{ url_for('podio') }}">Pódio do Mês</a>
+            <a href="{{ url_for('sobre') }}">Sobre o Bar</a>
+            <span class="nav-welcome">Bem-vindo, {{ session.get('cliente_nome') }}</span>
+            <a href="{{ url_for('painel_cliente') }}">Minha conta</a>
+            <a href="{{ url_for('logout_cliente') }}" style="color: var(--red);">Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">Perfil do Jogador</p>
+            <h2>Olá, {{ cliente[0] }}! 🎱</h2>
+            <p>Acompanhe seus dados, pontuação do mês e histórico de acesso.</p>
+        </section>
+
+        <section class="card-info" style="max-width: 560px; margin: 0 auto;">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <h3>Meus Dados</h3>
+
+            <div class="about-text">
+                <p><strong>E-mail:</strong> {{ cliente[1] }}</p>
+                <p><strong>Telefone:</strong> {{ cliente[2] or 'Não informado' }}</p>
+                <p><strong>Instagram:</strong> {{ '@' ~ cliente[3] if cliente[3] else 'Não informado' }}</p>
+                <p style="margin-top: 10px;">
+                    <strong>Pontos do Mês:</strong> 
+                    <span class="pontos" style="margin-left: 6px;">{{ cliente[4] }} pts</span>
+                </p>
+                <p class="experience-note" style="margin-top: 15px;">
+                    <span>⏱️</span> <strong>Último Acesso:</strong> 
+                    {{ cliente[5].strftime('%d/%m/%Y às %H:%M') if cliente[5] else 'Primeiro acesso' }}
+                </p>
+            </div>
+
+            <div class="home-actions" style="margin-top: 25px;">
+                <a class="btn" href="{{ url_for('podio') }}">Ver Pódio do Mês</a>
+                <a class="btn btn-clear" href="{{ url_for('logout_cliente') }}">Sair da Conta</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SR Snooker Bar - Piracicaba/SP. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

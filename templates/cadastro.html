@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta - SR Snooker Bar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="has-background-carousel">
+    <div class="bg-carousel" aria-hidden="true">
+        <div class="bg-slide active" style="background-image: url('{{ url_for('static', filename='img/foto1.jpg') }}');"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <header>
+        <h1>🎱 SR Snooker Bar</h1>
+        <nav aria-label="Navegação principal">
+            <a href="{{ url_for('index') }}">Início</a>
+            <a class="nav-podio" href="{{ url_for('podio') }}">Pódio do Mês</a>
+            <a href="{{ url_for('sobre') }}">Sobre o Bar</a>
+            {% if session.get('cliente_nome') %}
+                <span class="nav-welcome">Bem-vindo, {{ session.get('cliente_nome') }}</span>
+                <a href="{{ url_for('painel_cliente') }}">Minha conta</a>
+                <a href="{{ url_for('logout_cliente') }}">Sair</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">Faça parte do clube</p>
+            <h2>Crie sua conta</h2>
+            <p>Cadastre-se para participar do ranking e acompanhar suas visitas.</p>
+        </section>
+
+        <section class="login-box">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" class="checkin-form">
+                <label for="nome">Nome Completo *</label>
+                <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+
+                <label for="email">E-mail *</label>
+                <input type="email" id="email" name="email" required placeholder="seu@email.com">
+
+                <label for="senha">Senha *</label>
+                <input type="password" id="senha" name="senha" required autocomplete="new-password" placeholder="Crie uma senha segura">
+
+                <label for="confirmar_senha">Confirme sua senha *</label>
+                <input type="password" id="confirmar_senha" name="confirmar_senha" required autocomplete="new-password" placeholder="Digite novamente sua senha">
+
+                <label for="telefone">Telefone / WhatsApp</label>
+                <input type="text" id="telefone" name="telefone" placeholder="(19) 99999-9999">
+
+                <label for="instagram">Instagram (opcional)</label>
+                <input type="text" id="instagram" name="instagram" placeholder="@seuusuario">
+
+                <button type="submit" class="btn" style="width: 100%;">Cadastrar</button>
+            </form>
+
+            <p>
+                Já tem uma conta? <a href="{{ url_for('login_cliente') }}"><strong>Faça login</strong></a>
+            </p>
+            <p>
+                <a href="{{ url_for('index') }}">← Voltar ao início</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SR Snooker Bar - Piracicaba/SP. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

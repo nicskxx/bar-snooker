@@ -21,6 +21,11 @@
             <a class="nav-podio" href="{{ url_for('podio') }}" aria-current="page">Pódio do Mês</a>
             <a href="{{ url_for('sobre') }}">Sobre o Bar</a>
             <a href="{{ url_for('admin_login') }}">Área do Admin</a>
+            {% if session.get('cliente_nome') %}
+                <span class="nav-welcome">Bem-vindo, {{ session.get('cliente_nome') }}</span>
+                <a href="{{ url_for('painel_cliente') }}">Minha conta</a>
+                <a href="{{ url_for('logout_cliente') }}">Sair</a>
+            {% endif %}
         </nav>
     </header>
 

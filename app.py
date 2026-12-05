@@ -2,22 +2,60 @@ import os
 from datetime import datetime, timedelta
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 import psycopg2
+from dotenv import load_dotenv
+from werkzeug.security import generate_password_hash, check_password_hash
+
+load_dotenv()  
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "PedroNicolas@2010")
+app.secret_key = os.environ.get("SECRET_KEY")
 
-# String de conexão do Neon (lê do Vercel ou usa a padrão)
-DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://neondb_owner:npg_aQBjFd7ngz2l@ep-bold-salad-bdezn28o-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require")
+DATABASE_URL = os.environ.get("DATABASE_URL")
 
 def conectar():
     return psycopg2.connect(DATABASE_URL)
 
-# 1. Página inicial institucional
+# Função para garantir que a base de dados tem as tabelas e colunas necessárias
+def inicializar_banco():
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS clientes (
+            id SERIAL PRIMARY KEY,
+            nome VARCHAR(150) NOT NULL,
+            telefone VARCHAR(30),
+            instagram VARCHAR(50),
+            email VARCHAR(150) UNIQUE,
+            password_hash VARCHAR(256),
+            pontos_mes INT DEFAULT 0,
+            ultimo_acesso TIMESTAMP
+        );
+        CREATE TABLE IF NOT EXISTS controle_mes (
+            id INT PRIMARY KEY,
+            mes_atual INT
+        );
+        CREATE TABLE IF NOT EXISTS checkins (
+            id SERIAL PRIMARY KEY,
+            cliente_id INT REFERENCES clientes(id) ON DELETE CASCADE,
+            data_hora TIMESTAMP
+        );
+    """)
+    conexao.commit()
+    cursor.close()
+    conexao.close()
+
+# Executa a inicialização ao iniciar o app
+with app.app_context():
+    inicializar_banco()
+
+# ==========================================
+# 1. PÁGINAS PÚBLICAS E INSTITUCIONAIS
+# ==========================================
+
 @app.route("/")
 def index():
     return render_template("index.html")
 
-# 2. Pódio do mês + reset automático na virada do mês
 @app.route("/podio")
 def podio():
     conexao = conectar()
@@ -67,12 +105,10 @@ def podio():
     
     return render_template("podio.html", ranking=ranking, busca=busca)
 
-# 3. Rota Sobre Nós / Como Funciona
 @app.route("/sobre")
 def sobre():
     return render_template("sobre.html")
 
-# 4. Páginas das experiências do bar
 @app.route("/bebidas")
 def bebidas():
     return render_template(
@@ -146,7 +182,109 @@ def narguiles():
         },
     )
 
-# 5. Painel Administrativo: Login do Admin
+
+# ==========================================
+# 2. AUTENTICAÇÃO E PAINEL DOS CLIENTES
+# ==========================================
+
+@app.route("/cadastro", methods=["GET", "POST"])
+def cadastro_cliente():
+    if request.method == "POST":
+        nome = request.form.get("nome", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        senha = request.form.get("senha", "")
+        confirmar_senha = request.form.get("confirmar_senha", "")
+        telefone = request.form.get("telefone", "").strip()
+        instagram = request.form.get("instagram", "").strip().lstrip("@")
+
+        if not nome or not email or not senha:
+            flash("Preencha todos os campos obrigatórios!", "erro")
+            return redirect(url_for("cadastro_cliente"))
+
+        if senha != confirmar_senha:
+            flash("As senhas não coincidem.", "erro")
+            return redirect(url_for("cadastro_cliente"))
+
+        senha_hash = generate_password_hash(senha)
+
+        conexao = conectar()
+        cursor = conexao.cursor()
+        try:
+            cursor.execute("""
+                INSERT INTO clientes (nome, email, password_hash, telefone, instagram, pontos_mes)
+                VALUES (%s, %s, %s, %s, %s, 0);
+            """, (nome, email, senha_hash, telefone, instagram if instagram else None))
+            conexao.commit()
+            flash("Conta criada com sucesso! Faça login.", "sucesso")
+            return redirect(url_for("login_cliente"))
+        except psycopg2.errors.UniqueViolation:
+            conexao.rollback()
+            flash("Este e-mail já está cadastrado.", "erro")
+        finally:
+            cursor.close()
+            conexao.close()
+
+    return render_template("cadastro.html")
+
+@app.route("/login", methods=["GET", "POST"])
+def login_cliente():
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        senha = request.form.get("senha", "")
+
+        conexao = conectar()
+        cursor = conexao.cursor()
+        cursor.execute("SELECT id, nome, password_hash FROM clientes WHERE email = %s;", (email,))
+        cliente = cursor.fetchone()
+        cursor.close()
+        conexao.close()
+
+        if cliente and check_password_hash(cliente[2], senha):
+            session["cliente_id"] = cliente[0]
+            session["cliente_nome"] = cliente[1]
+            
+            # Atualiza o último acesso na base de dados
+            conexao = conectar()
+            cursor = conexao.cursor()
+            cursor.execute("UPDATE clientes SET ultimo_acesso = %s WHERE id = %s;", (datetime.now(), cliente[0]))
+            conexao.commit()
+            cursor.close()
+            conexao.close()
+
+            flash("Login realizado com sucesso!", "sucesso")
+            return redirect(url_for("painel_cliente"))
+        else:
+            flash("E-mail ou senha incorretos.", "erro")
+
+    return render_template("login.html")
+
+@app.route("/painel")
+def painel_cliente():
+    if "cliente_id" not in session:
+        return redirect(url_for("login_cliente"))
+
+    cliente_id = session["cliente_id"]
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("SELECT nome, email, telefone, instagram, pontos_mes, ultimo_acesso FROM clientes WHERE id = %s;", (cliente_id,))
+    cliente = cursor.fetchone()
+    cursor.close()
+    conexao.close()
+
+    return render_template("painel_cliente.html", cliente=cliente)
+
+@app.route("/logout")
+def logout_cliente():
+    session.pop("cliente_id", None)
+    session.pop("cliente_nome", None)
+    flash("Você saiu da sua conta.", "sucesso")
+    return redirect(url_for("index"))
+
+
+# ==========================================
+# 3. PAINEL ADMINISTRATIVO (ADMIN)
+# ==========================================
+
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
@@ -162,7 +300,6 @@ def admin_login():
 
     return render_template("admin_login.html")
 
-# Rota para remover check-ins/pontos individualmente
 @app.route("/admin/remover/<int:cliente_id>", methods=["POST"])
 def admin_remover_ponto(cliente_id):
     if not session.get("admin_logado"):
@@ -197,7 +334,6 @@ def admin_remover_ponto(cliente_id):
 
     return redirect(url_for("admin_painel"))
 
-# 5. Painel Administrativo Único: Gerenciar Check-ins, Cadastros, Edição e Listagem
 @app.route("/admin/painel", methods=["GET", "POST"])
 def admin_painel():
     if not session.get("admin_logado"):
@@ -293,14 +429,14 @@ def admin_painel():
     busca = request.args.get("busca", "").strip()
     if busca:
         cursor.execute("""
-            SELECT id, nome, telefone, instagram, pontos_mes 
+            SELECT id, nome, telefone, instagram, pontos_mes, ultimo_acesso 
             FROM clientes 
             WHERE pontos_mes > 0 AND nome ILIKE %s 
             ORDER BY nome;
         """, (f"%{busca}%",))
     else:
         cursor.execute("""
-            SELECT id, nome, telefone, instagram, pontos_mes 
+            SELECT id, nome, telefone, instagram, pontos_mes, ultimo_acesso 
             FROM clientes 
             WHERE pontos_mes > 0 
             ORDER BY nome;
@@ -313,10 +449,9 @@ def admin_painel():
 
     return render_template("admin_painel.html", clientes=clientes, busca=busca)
 
-# 6. Logout do Admin
 @app.route("/admin/logout")
 def admin_logout():
-    session.clear()
+    session.pop("admin_logado", None)
     return redirect(url_for("index"))
 
 if __name__ == "__main__":
