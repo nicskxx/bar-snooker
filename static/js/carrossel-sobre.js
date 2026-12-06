@@ -6,15 +6,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const nextButton = document.querySelector('.carousel-button--right');
     const prevButton = document.querySelector('.carousel-button--left');
 
-    const slideWidth = slides[0].getBoundingClientRect().width;
-
-    // Organiza as imagens lado a lado
+    // Organiza as imagens lado a lado (em %, para continuar correto ao redimensionar a janela)
     slides.forEach((slide, index) => {
-        slide.style.left = slideWidth * index + 'px';
+        slide.style.left = (index * 100) + '%';
     });
 
     const moveToSlide = (track, currentSlide, targetSlide) => {
-        track.style.transform = 'translateX(-' + targetSlide.style.left + ')';
+        track.style.transform = 'translateX(-' + targetSlide.style.left + ')'; // ex.: -200%
         currentSlide.classList.remove('current-slide');
         targetSlide.classList.add('current-slide');
     }
