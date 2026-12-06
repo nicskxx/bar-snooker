@@ -5,16 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Conheça a história e as experiências do SR Snooker Bar: porções, lanches, bebidas, narguilé e boas partidas em Piracicaba.">
     <title>Sobre o Bar - SR Snooker Bar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header>
-        <h1>🎱 SR Snooker Bar</h1>
+        <h1><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true">🎱</span><span class="brand-name">SR <em>Snooker Bar</em></span></a></h1>
         <nav aria-label="Navegação principal">
             <a href="{{ url_for('index') }}">Início</a>
             <a class="nav-podio" href="{{ url_for('podio') }}">Pódio do Mês</a>
             <a href="{{ url_for('sobre') }}" aria-current="page">Sobre o Bar</a>
-            <a href="{{ url_for('login_cliente') }}">Entrar-se ou cadastrar-se</a>
+            <a href="{{ url_for('login_cliente') }}">Entrar ou cadastrar-se</a>
             {% if session.get('cliente_nome') %}
                 <span class="nav-welcome">Bem-vindo, {{ session.get('cliente_nome') }}</span>
                 <a href="{{ url_for('painel_cliente') }}">Minha conta</a>

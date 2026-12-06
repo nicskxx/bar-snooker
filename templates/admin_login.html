@@ -4,16 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Admin - Bar & Snooker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="login-body">
     <header>
-        <h1>🎱 SR Snooker Bar</h1>
+        <h1><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true">🎱</span><span class="brand-name">SR <em>Snooker Bar</em></span></a></h1>
         <nav aria-label="Navegação principal">
             <a href="{{ url_for('index') }}">Início</a>
             <a class="nav-podio" href="{{ url_for('podio') }}">Pódio do Mês</a>
             <a href="{{ url_for('sobre') }}">Sobre o Bar</a>
-            <a href="{{ url_for('login_cliente') }}">Entrar-se ou cadastrar-se</a>
+            <a href="{{ url_for('login_cliente') }}">Entrar ou cadastrar-se</a>
         </nav>
     </header>
 
