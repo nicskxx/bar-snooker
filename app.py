@@ -11,6 +11,12 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY")
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
+ADMIN_USERNAME = "Nicolas@2027"
+ADMIN_PASSWORD = "SrSnooker@2027"
+
+
+def credenciais_admin_validas(usuario, senha):
+    return usuario == ADMIN_USERNAME and senha == ADMIN_PASSWORD
 
 def conectar():
     return psycopg2.connect(DATABASE_URL)
@@ -229,9 +235,17 @@ def cadastro_cliente():
 @app.route("/login", methods=["GET", "POST"])
 def login_cliente():
     if request.method == "POST":
-        email = request.form.get("email", "").strip().lower()
+        email = request.form.get("email", "").strip()
         senha = request.form.get("senha", "")
 
+        if credenciais_admin_validas(email, senha):
+            session.pop("cliente_id", None)
+            session.pop("cliente_nome", None)
+            session["admin_logado"] = True
+            flash("Login realizado com sucesso!", "sucesso")
+            return redirect(url_for("admin_painel"))
+
+        email = email.lower()
         conexao = conectar()
         cursor = conexao.cursor()
         cursor.execute("SELECT id, nome, password_hash FROM clientes WHERE email = %s;", (email,))
@@ -240,6 +254,7 @@ def login_cliente():
         conexao.close()
 
         if cliente and check_password_hash(cliente[2], senha):
+            session.pop("admin_logado", None)
             session["cliente_id"] = cliente[0]
             session["cliente_nome"] = cliente[1]
             
@@ -288,10 +303,10 @@ def logout_cliente():
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
-        usuario = request.form["usuario"]
-        senha = request.form["senha"]
+        usuario = request.form.get("usuario", "").strip()
+        senha = request.form.get("senha", "")
 
-        if usuario == "Nicolas2027" and senha == "Srsnooker@2027":
+        if credenciais_admin_validas(usuario, senha):
             session["admin_logado"] = True
             flash("Login realizado com sucesso!", "sucesso")
             return redirect(url_for("admin_painel"))
