@@ -1,4 +1,5 @@
 import os
+import re
 from datetime import datetime, timedelta
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 import psycopg2
@@ -404,42 +405,69 @@ def admin_painel():
         instagram = request.form.get("instagram", "").strip().lstrip("@")
 
         if nome_cliente and telefone:
-            cursor.execute("SELECT id, pontos_mes FROM clientes WHERE telefone = %s;", (telefone,))
-            cliente = cursor.fetchone()
+            nome_normalizado = " ".join(nome_cliente.split())
+            telefone_normalizado = re.sub(r"\D", "", telefone)
 
-            if cliente:
-                cliente_id, pontos_atuais = cliente
-                cursor.execute("SELECT data_hora FROM checkins WHERE cliente_id = %s ORDER BY data_hora DESC LIMIT 1;", (cliente_id,))
-                ultimo_checkin = cursor.fetchone()
-
-                agora = datetime.now()
-                pode_pontuar = True
-
-                if ultimo_checkin:
-                    tempo_decorrido = agora - ultimo_checkin[0]
-                    if tempo_decorrido < timedelta(hours=14):
-                        pode_pontuar = False
-                        horas_faltantes = 14 - (tempo_decorrido.total_seconds() / 3600)
-                        flash(f"Ainda faltam aproximadamente {horas_faltantes:.1f} horas para este cliente fazer um novo check-in!", "erro")
-
-                if pode_pontuar:
-                    cursor.execute("INSERT INTO checkins (cliente_id, data_hora) VALUES (%s, %s);", (cliente_id, agora))
-                    if instagram:
-                        cursor.execute("UPDATE clientes SET pontos_mes = pontos_mes + 1, instagram = %s WHERE id = %s;", (instagram, cliente_id))
-                    else:
-                        cursor.execute("UPDATE clientes SET pontos_mes = pontos_mes + 1 WHERE id = %s;", (cliente_id,))
-                    conexao.commit()
-                    flash(f"Check-in de {nome_cliente} registrado com sucesso! +1 ponto.", "sucesso")
+            if not telefone_normalizado:
+                flash("Informe um telefone válido.", "erro")
             else:
                 cursor.execute("""
-                    INSERT INTO clientes (nome, telefone, instagram, pontos_mes) 
-                    VALUES (%s, %s, %s, 1) RETURNING id;
-                """, (nome_cliente, telefone, instagram if instagram else None))
-                cliente_id = cursor.fetchone()[0]
-                
-                cursor.execute("INSERT INTO checkins (cliente_id, data_hora) VALUES (%s, %s);", (cliente_id, datetime.now()))
-                conexao.commit()
-                flash(f"Novo cliente {nome_cliente} cadastrado e check-in registrado!", "sucesso")
+                    SELECT id, nome FROM clientes
+                    WHERE regexp_replace(COALESCE(telefone, ''), '[^0-9]', '', 'g') = %s
+                    LIMIT 2;
+                """, (telefone_normalizado,))
+                clientes_por_telefone = cursor.fetchall()
+
+                if len(clientes_por_telefone) > 1:
+                    flash("Este telefone já está associado a mais de um cadastro. Verifique os registros.", "erro")
+                elif clientes_por_telefone:
+                    cliente_id, nome_cadastrado = clientes_por_telefone[0]
+                    nome_cadastrado_normalizado = " ".join(nome_cadastrado.split())
+
+                    if nome_cadastrado_normalizado.casefold() != nome_normalizado.casefold():
+                        flash("Este telefone já está cadastrado para outro nome.", "erro")
+                    else:
+                        cursor.execute("SELECT data_hora FROM checkins WHERE cliente_id = %s ORDER BY data_hora DESC LIMIT 1;", (cliente_id,))
+                        ultimo_checkin = cursor.fetchone()
+
+                        agora = datetime.now()
+                        pode_pontuar = True
+
+                        if ultimo_checkin:
+                            tempo_decorrido = agora - ultimo_checkin[0]
+                            if tempo_decorrido < timedelta(hours=14):
+                                pode_pontuar = False
+                                horas_faltantes = 14 - (tempo_decorrido.total_seconds() / 3600)
+                                flash(f"Ainda faltam aproximadamente {horas_faltantes:.1f} horas para este cliente fazer um novo check-in!", "erro")
+
+                        if pode_pontuar:
+                            cursor.execute("INSERT INTO checkins (cliente_id, data_hora) VALUES (%s, %s);", (cliente_id, agora))
+                            if instagram:
+                                cursor.execute("UPDATE clientes SET pontos_mes = pontos_mes + 1, instagram = %s WHERE id = %s;", (instagram, cliente_id))
+                            else:
+                                cursor.execute("UPDATE clientes SET pontos_mes = pontos_mes + 1 WHERE id = %s;", (cliente_id,))
+                            conexao.commit()
+                            flash(f"Check-in de {nome_cliente} registrado com sucesso! +1 ponto.", "sucesso")
+                else:
+                    cursor.execute("""
+                        SELECT id FROM clientes
+                        WHERE LOWER(REGEXP_REPLACE(TRIM(nome), '[[:space:]]+', ' ', 'g')) = LOWER(%s)
+                        LIMIT 1;
+                    """, (nome_normalizado,))
+                    cliente_com_mesmo_nome = cursor.fetchone()
+
+                    if cliente_com_mesmo_nome:
+                        flash("Já existe um cliente cadastrado com este nome.", "erro")
+                    else:
+                        cursor.execute("""
+                            INSERT INTO clientes (nome, telefone, instagram, pontos_mes)
+                            VALUES (%s, %s, %s, 1) RETURNING id;
+                        """, (nome_normalizado, telefone_normalizado, instagram if instagram else None))
+                        cliente_id = cursor.fetchone()[0]
+
+                        cursor.execute("INSERT INTO checkins (cliente_id, data_hora) VALUES (%s, %s);", (cliente_id, datetime.now()))
+                        conexao.commit()
+                        flash(f"Novo cliente {nome_normalizado} cadastrado e check-in registrado!", "sucesso")
 
     busca = request.args.get("busca", "").strip()
     if busca:
